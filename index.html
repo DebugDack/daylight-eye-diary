@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daylight and eye diary</title>
+<meta name="claude:search" content="A large-print daily planner in English or Norwegian that shows a warm greeting with a daily quote, live light level, glare now, rain-after-dark warnings, an hour-by-hour brightness and glare chart and a 7-day outlook for any chosen city, with a read-aloud button. It also has a symptom diary with one-tap ratings, a list of questions for the doctor, trend strips and a copyable report.">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Eye Diary">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:dark;--bg:#0b0b0c;--ink:#ededed;--mut:#b5b7bb;--card:#161718;--line:#3a3c40;--acc:#ffb000;--btn:#ededed;--btnInk:#0b0b0c;--night:#0b0b0c;--hdr:#ededed;--tw:#4b4f57;--day:#f3d566;--good:#7fd08a;--g0:#4a1c6b;--g1:#b5367a;--g2:#f8765c;--g3:#fde9a9;--fs:1}
+:root[data-bg=light]{color-scheme:light;--bg:#f7f7f5;--ink:#111111;--mut:#3f4247;--card:#ffffff;--line:#bdbdbd;--acc:#8a4b00;--btn:#111111;--btnInk:#ffffff;--night:#111111;--hdr:#ededed;--tw:#a3a8b0;--day:#f0bf1a;--good:#0a6b30}
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(18px * var(--fs))}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+header{background:var(--night);color:var(--hdr);border-bottom:2px solid var(--line);padding:14px 0 0}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:1.3rem}
+#place{font-size:.95rem;opacity:.9}
+nav{display:flex;gap:6px;margin-top:12px;overflow-x:auto}
+nav button{flex:1 0 auto;background:transparent;color:var(--hdr);border:0;border-bottom:5px solid transparent;padding:12px 14px;font-size:1.05rem;font-weight:700;min-height:48px}
+nav button[aria-selected=true]{border-color:var(--acc)}
+
+
+.hero{background:var(--night);color:var(--hdr);padding:22px 0 24px}
+#hello{display:flex;align-items:center;gap:12px;font-size:clamp(1.6rem,5.5vw,2rem);font-weight:700;color:#ffe9c2;line-height:1.15}
+#helloI{flex:none;width:1.25em;height:1.25em}#helloI svg{width:100%;height:100%;display:block}
+#quote{margin:14px 0 24px;max-width:36em;background:#ffffff0c;border:1px solid #ffffff1a;border-radius:16px;padding:14px 18px}
+#quote span{display:block;font-size:1.12rem;line-height:1.5;font-style:italic;color:#ece8df}
+#quote small{display:block;margin-top:8px;font-size:.88rem;color:#b3ad9f;letter-spacing:.01em}
+#status{font-size:clamp(2rem,7vw,3rem);line-height:1.05;font-weight:700}
+#sub{font-size:1.2rem;margin-top:10px;color:var(--hdr)}
+.nowg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.nt{background:#ffffff0f;border:2px solid #ffffff33;border-radius:12px;padding:10px}
+.nt small{display:block;color:#c4c6ca;font-size:.85rem}
+.nt b{display:block;font-size:1.35rem;line-height:1.15;margin:2px 0}
+.nt span{font-size:.85rem;color:#d4d6d9}
+.lv{height:8px;border-radius:4px;background:#ffffff26;margin-top:6px;overflow:hidden}
+.lv i{display:block;height:100%;border-radius:4px}
+#upd{font-size:.85rem;color:#b5b7bb;margin-top:10px}
+.hl{display:grid;gap:6px}
+.hr{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;border:2px solid var(--line);font-size:1.05rem}
+.hr.cur{border-color:var(--acc)}
+.hr b{font-size:1.1rem}
+.hrs{display:flex;align-items:flex-end;gap:2px;height:120px;margin-top:8px;position:relative}
+.hrs div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.hrs .b{background:var(--day);border-radius:3px 3px 0 0;min-height:2px}
+.hrs .b.dk{background:var(--tw)}
+.hrs .g{height:22px;margin-top:3px;border-radius:3px;box-shadow:inset 0 0 0 1px #80808066}
+.hrs .cur{outline:3px solid var(--acc);outline-offset:1px;border-radius:3px}
+.hlab{display:flex;gap:2px;font-size:.8rem;color:var(--mut);margin-top:4px}
+.hlab span{flex:1;white-space:nowrap;overflow:visible;text-align:center;width:0}
+.hlab span.c{color:var(--ink);font-weight:700}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;color:var(--mut);margin-top:8px}
+.lg span::before{box-shadow:inset 0 0 0 1px #80808066;content:"";display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;background:var(--c)}
+.best{font-size:1.15rem;margin:12px 0 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fact{border:2px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
+.fact b{display:block;font-size:1.6rem;line-height:1.1}
+.fact small{color:var(--mut);font-size:.9rem}
+.days{display:grid;gap:10px}
+.dy{border:2px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px}
+.dy .hd{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.dy .hd b{font-size:1.15rem}
+.dy{cursor:pointer}
+.dy[aria-expanded=true]{border-color:var(--acc)}
+.mini .hrs{height:80px}
+.mini .hrs .g{height:16px}
+.tap{font-size:.9rem!important;color:var(--ink)!important;font-weight:700;text-decoration:underline;text-underline-offset:3px;opacity:.85}
+.dy .main{font-size:1.15rem;font-weight:700;margin:0;color:var(--ink)}
+.badge{border-radius:999px;padding:3px 12px;font-weight:700;font-size:.95rem}
+.ds{display:flex;gap:2px;height:20px}
+.ds i{flex:1;border-radius:2px;box-shadow:inset 0 0 0 1px #80808066}
+.dy p{margin:0;font-size:.95rem;color:var(--mut)}
+.note{font-size:.85rem;color:var(--mut);margin:8px 0 0}
+
+
+.sym{margin:18px 0}
+.sym h3{font-size:1.1rem;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.opts button{min-height:56px;border:2px solid var(--line);background:var(--card);border-radius:10px;font-weight:700;font-size:.9rem;padding:4px}
+.opts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=date],select,input[type=number],input[type=text]{min-height:48px;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:6px 10px;font-size:1rem}
+textarea{width:100%;min-height:110px;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:10px;font-size:1rem}
+.big{min-height:56px;padding:0 24px;border:0;border-radius:12px;background:var(--btn);color:var(--btnInk);font-weight:700;font-size:1.1rem}
+.ghost{min-height:48px;padding:0 16px;border:2px solid var(--ink);border-radius:10px;background:transparent;font-weight:700}
+label.chk{display:flex;gap:12px;align-items:center;min-height:48px;font-size:1.05rem}
+label.chk input{width:28px;height:28px}
+#saved{color:var(--good);font-weight:700}
+.ov{position:fixed;inset:0;background:#000b;z-index:50;display:flex;justify-content:center;align-items:flex-start;padding:16px;overflow-y:auto}
+.ov[hidden]{display:none}
+.dlg{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;max-width:720px;width:100%;padding:18px 20px;margin:auto 0}
+.dlg .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-18px;background:var(--card);padding:8px 0}
+.dlg h2{font-size:1.4rem}.dlg h3{font-size:1.25rem;margin:22px 0 6px}.dlg h4{font-size:1.1rem;margin:16px 0 2px}
+.dlg p{margin:6px 0}.dlg ol{margin:6px 0;padding-left:1.2em}.dlg li{margin:4px 0}.dlg li b{display:inline-block;min-width:1.2em}
+.dlg details{border-top:2px solid var(--line);padding:4px 0}.dlg summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+
+.hist{display:grid;gap:10px}
+.h{border-top:2px solid var(--line);padding-top:10px}
+.h b{font-size:1.05rem}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pills span{border:2px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.85rem}
+.pills span.w{border-color:var(--low)}
+
+
+.strip{margin:14px 0}
+.strip h3{font-size:1rem;display:flex;justify-content:space-between;gap:8px}
+.cols{display:flex;align-items:flex-end;gap:2px;height:54px;border-bottom:2px solid var(--line);margin-top:6px}
+.cols i{flex:1;background:var(--acc);border-radius:2px 2px 0 0;min-height:2px}
+.cols i.e{background:transparent}
+pre#rep{white-space:pre-wrap;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:14px;font:inherit;font-size:.95rem;max-height:520px;overflow:auto}
+
+
+.set{display:grid;gap:16px}
+.set label{display:grid;gap:6px;font-weight:700}
+.set small{font-weight:400;color:var(--mut)}
+.sizes{display:flex;gap:8px}
+.sizes button{min-width:64px;padding:0 14px;min-height:52px;border:2px solid var(--line);border-radius:10px;background:var(--card);font-weight:700}
+.sizes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+
+/* unified soft look */
+:root{--warm:#ffe9c2;--soft:#ffffff0c;--edge:#ffffff1f;--sel:#ffe9c2;--selInk:#1a1712}
+:root[data-bg=light]{--warm:#6b4200;--soft:#ffffff;--edge:#00000022;--sel:#1a1712;--selInk:#fff5e0}
+.card{background:var(--soft);border:1px solid var(--edge);border-radius:18px;padding:20px}
+.card h2{font-size:1.3rem;color:var(--warm);margin-bottom:10px}
+.fact{background:var(--soft);border:1px solid var(--edge);border-radius:16px}
+.dy{border:1px solid var(--edge);border-radius:16px;background:var(--soft)}
+.hero.pg{padding:22px 0 18px}
+.ph{display:flex;align-items:center;gap:12px;font-size:clamp(1.6rem,5.5vw,2rem);font-weight:700;color:#ffe9c2;line-height:1.15}
+.phI{flex:none;width:1.25em;height:1.25em}.phI svg{width:100%;height:100%;display:block}
+.phS{margin:8px 0 0;color:#b3ad9f;font-size:1rem}
+.opts button{border:1px solid var(--edge);background:var(--soft);border-radius:14px}
+.opts button[aria-pressed=true],.sizes button[aria-pressed=true]{background:var(--sel);color:var(--selInk);border-color:var(--sel)}
+.sizes button{border:1px solid var(--edge);background:var(--soft);border-radius:14px}
+.big{background:var(--sel);color:var(--selInk);border-radius:14px}
+.ghost{border:1px solid var(--edge);background:var(--soft);border-radius:14px;color:var(--ink)}
+input[type=date],select,input[type=number],input[type=text],textarea{border:1px solid var(--edge);background:var(--soft);border-radius:14px}
+.sym h3{color:var(--ink);font-weight:700}
+.h{border-top:1px solid var(--edge)}
+.pills span{border:1px solid var(--edge);background:var(--soft)}
+.pills span.w{border-color:var(--g2)}
+.cols{border-bottom:1px solid var(--edge)}
+.cols i{background:var(--day)}
+pre#rep{background:var(--soft);border:1px solid var(--edge);border-radius:14px}
+.set label{color:var(--ink)}
+#saved{color:var(--warm)}
+.set label.chk{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.set label.chk small{flex-basis:100%}
+.nt{border:1px solid var(--edge);background:var(--soft);border-radius:16px}
+
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.spk{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#ffe9c2!important;font-size:.95rem}
+.spk svg{width:20px;height:20px;flex:none}
+.alert{margin-top:16px;display:flex;gap:12px;align-items:flex-start;background:#ffffff0c;border:1px solid #9ec5ff55;border-radius:14px;padding:12px 14px;font-size:1.05rem;color:#e8eefb}
+.alert svg{width:22px;height:22px;flex:none;margin-top:2px}
+.alert[hidden]{display:none}
+.qadd{display:flex;gap:8px;margin-top:10px}.qadd input{flex:1}
+.ql{display:grid;gap:8px;margin-top:12px}
+.qi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--edge);border-radius:14px;background:var(--soft)}
+.qi label{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--mut)}
+.qi input{width:26px;height:26px}
+.qi.done .qt{text-decoration:line-through;opacity:.6}
+.strip h3 .mut{white-space:nowrap}
+nav button{padding:12px 10px}
+.note a{color:inherit}
+.snowset{display:grid;gap:8px}
+.snowhd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.snowhd h2{margin:0!important}
+.snowcard{border-color:#8ec5ff40}
+.snowcard .snowNow{font-size:1.1rem}
+.snowset small{color:var(--mut)}
+#sSnow{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:4px 0 0;--p:0%}
+#sSnow::-webkit-slider-runnable-track{height:12px;border-radius:999px;background:linear-gradient(90deg,#8ec5ff var(--p),#ffffff1f var(--p))}
+#sSnow::-moz-range-track{height:12px;border-radius:999px;background:#ffffff1f}
+#sSnow::-moz-range-progress{height:12px;border-radius:999px;background:#8ec5ff}
+#sSnow::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:#dcecff;border:3px solid #8ec5ff;margin-top:-10px;box-shadow:0 2px 6px #0006}
+#sSnow::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#dcecff;border:3px solid #8ec5ff}
+:root[data-bg=light] #sSnow::-webkit-slider-runnable-track{background:linear-gradient(90deg,#3d7fd1 var(--p),#00000018 var(--p))}
+.sticks{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mut)}
+.sticks span{flex:none}
+.snowNow{margin:0;font-weight:700;color:#8ec5ff}
+:root[data-bg=light] .snowNow{color:#2f6db8}
+.qadd[hidden]{display:none}
+.topBtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#callBtn{text-decoration:none}#callBtn[hidden]{display:none}
+.placeBtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border:1px solid #ffffff2a;border-radius:999px;background:#ffffff0c;color:var(--hdr);font-size:.95rem;font-weight:700}
+.placeBtn svg{width:18px;height:18px}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.pl .go{text-align:left;min-height:52px;padding:8px 14px;border:1px solid var(--edge);border-radius:14px;background:var(--soft);font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.pl .go[aria-current=true]{border-color:#8ec5ff;background:#8ec5ff1a}
+.pl .tag{font-size:.8rem;font-weight:400;color:var(--mut)}
+.dlg h3{color:var(--warm)}
+.nowg{grid-template-columns:1fr!important;gap:8px!important}
+@media(min-width:760px){.nowg{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.nt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 14px;padding:12px 16px!important}
+.nt small{grid-column:1;grid-row:1;font-size:.95rem!important;color:#c4c6ca}
+.nt b{grid-column:2;grid-row:1;text-align:right;font-size:1.3rem!important;margin:0!important;line-height:1.2}
+.nt span{grid-column:1/-1;grid-row:2;font-size:.9rem!important}
+.nt .lv{grid-column:1/-1;grid-row:3;margin-top:6px;height:8px}
+.hrs{height:160px!important;gap:4px!important}
+.hrs .g{height:28px!important;border-radius:6px!important}
+.hrs .b{border-radius:6px 6px 0 0!important}
+.hlab{gap:4px!important;font-size:.9rem!important;margin-top:6px!important}
+.mini .hrs{height:110px!important}.mini .hrs .g{height:22px!important}
+.opts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:68px!important;padding:6px 2px!important;line-height:1.1}
+.opts button b{font-size:1.35rem}
+.opts button small{font-size:.72rem;font-weight:700;line-height:1.15;text-align:center}
+.ttsStat{margin:0;padding:12px 14px;border-radius:14px;font-weight:700;font-size:1.05rem}
+.ttsStat.ok{background:#7fd08a1f;border:1px solid #7fd08a66;color:#bfeec6}
+.ttsStat.warn{background:#ffd27a14;border:1px solid #ffd27a55;color:#ffe9c2}
+:root[data-bg=light] .ttsStat.ok{color:#0a5a28}:root[data-bg=light] .ttsStat.warn{color:#6b4200}
+.ttsBody{display:grid;gap:14px;margin-top:12px}
+#ttsGuide summary{list-style:none;cursor:pointer;font-weight:700;min-height:48px;display:inline-flex;align-items:center;padding:0 18px;border:1px solid var(--edge);border-radius:14px;background:var(--soft);color:var(--ink)}
+#ttsGuide summary::-webkit-details-marker{display:none}
+.steps{margin:0;padding-left:1.4em;display:grid;gap:10px;font-size:1.05rem}
+.steps li{padding-left:4px}.steps b{color:var(--warm)}
+#ttsTabs{flex-wrap:wrap}
+.sett{padding-bottom:40px}
+.gt{font-size:1rem;color:var(--warm);margin:26px 4px 8px;font-weight:700}
+.gn{font-size:.85rem;color:var(--mut);margin:8px 6px 0}
+.grp{background:var(--soft);border:1px solid var(--edge);border-radius:18px;overflow:hidden}
+.sr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;min-height:60px;border-top:1px solid var(--edge);margin:0;width:100%}
+.grp>.sr:first-child,.grp>[hidden]+.sr{border-top:0}
+.sr label,.sl{font-weight:700;display:grid;gap:2px;flex:none;max-width:55%}
+.sr label small{font-weight:400;color:var(--mut);font-size:.8rem}
+.sr input[type=text],.sr input[type=tel],.sr select{flex:1;min-width:0;max-width:60%;text-align:right;border:0!important;background:transparent!important;padding:6px 0!important;min-height:44px;color:var(--ink)}
+.sr select{text-align:left;text-align-last:right;max-width:62%}
+.sr input::placeholder{color:var(--mut)}
+.srb{background:transparent;border-left:0;border-right:0;border-bottom:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.sv{color:var(--mut);font-weight:700}
+.srr{justify-content:flex-end;min-height:0;padding-top:4px}
+.unit{display:flex;align-items:center;gap:6px}.unit input{width:4.5em;text-align:right;border:1px solid var(--edge)!important;background:var(--soft)!important;border-radius:12px;min-height:44px;padding:4px 10px!important}
+.unit span{color:var(--mut)}
+.seg{display:flex;background:#ffffff10;border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+:root[data-bg=light] .seg{background:#00000010}
+.seg button{border:0;background:transparent;border-radius:10px;min-height:40px;padding:0 12px;font-weight:700;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--sel);color:var(--selInk)}
+details.sr{display:block}
+details.sr summary{list-style:none;cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center;justify-content:space-between}
+details.sr summary::-webkit-details-marker{display:none}
+details.sr summary::after{content:'›';color:var(--mut);font-size:1.3rem;transition:transform .2s}
+details.sr[open] summary::after{transform:rotate(90deg)}
+#ttsGuide summary{border:0!important;background:transparent!important;padding:0!important;min-height:36px!important;display:flex!important;color:var(--ink)!important}
+.ttsStat.sr{display:block;min-height:0;border-radius:0}
+.ttsStat[hidden]{display:none!important}
+.danger{color:#ff9a8a!important;border-color:#ff9a8a55!important}
+.qx{min-height:40px!important;padding:0 12px!important;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top"><h1 data-t="appTitle"></h1><div class="topBtns"><a id="callBtn" class="placeBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#7fd08a"/></svg><span id="callT"></span></a><button id="place" class="placeBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#8ec5ff"/><circle cx="12" cy="9" r="2.6" fill="#0b0b0c"/></svg><span id="placeT"></span><span aria-hidden="true">▾</span></button></div></div>
+    <nav role="tablist">
+      <button role="tab" data-tab="today" aria-selected="true" data-t="tabToday"></button>
+      <button role="tab" data-tab="diary" aria-selected="false" data-t="tabDiary"></button>
+      <button role="tab" data-tab="report" aria-selected="false" data-t="tabReport"></button>
+      <button role="tab" data-tab="setup" aria-selected="false" data-t="tabSetup"></button>
+    </nav>
+  </div>
+</header>
+
+<main id="today">
+  <section class="hero"><div class="wrap">
+    <div class="hrow"><div id="hello"><span id="helloI"></span><span id="helloT"></span></div>
+      <button class="ghost spk" id="speak" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="#ffe9c2"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#ffe9c2" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="speakT"></span></button></div>
+    <p id="quote"></p>
+    <div id="status" data-t="loading"></div>
+    <div id="sub"></div>
+    <div class="alert" id="alert" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z" fill="#9ec5ff"/></svg><span id="alertT"></span></div>
+    <div class="nowg">
+      <div class="nt"><small data-t="curLight"></small><b id="nLight">–</b><span id="nLux"></span><div class="lv"><i id="nLightBar" style="background:#ffe58a"></i></div></div>
+      <div class="nt"><small data-t="curGlare"></small><b id="nGlare">–</b><span id="nGlareTxt"></span><div class="lv"><i id="nGlareBar"></i></div></div>
+      <div class="nt"><small data-t="sun"></small><b id="nSun">–</b><span id="nSunTxt"></span><div class="lv"><i id="nSunBar" style="background:#ffd27a"></i></div></div>
+    </div>
+    <div id="upd"></div>
+  </div></section>
+  <div class="wrap">
+    <div class="card snowcard" id="snowCard" hidden>
+    <div class="snowset"><div class="snowhd"><h2 data-t="snow"></h2><span class="snowNow" id="snowNow"></span></div><small data-t="snowSub"></small>
+      <input type="range" id="sSnow" min="0" max="3" step="1" list="snowTicks">
+      <div class="sticks"><span data-t="sn0"></span><span data-t="sn1"></span><span data-t="sn2"></span><span data-t="sn3"></span></div>
+</div>
+    </div>
+    <div class="card"><h2 data-t="hourByHour"></h2>
+      <div class="hrs" id="hrs"></div>
+      <div class="hlab" id="hlab"></div>
+      <div class="lg"><span style="--c:var(--day)" data-t="lgBright"></span><span style="--c:var(--g0)" data-t="lgLow"></span><span style="--c:var(--g1)" data-t="lgSome"></span><span style="--c:var(--g2)" data-t="lgHigh"></span><span style="--c:var(--g3)" data-t="lgVery"></span></div>
+      <p class="best" id="best"></p>
+      <p class="note" id="tNote"></p>
+    </div>
+    <div class="facts" id="facts"></div>
+    <div class="card"><h2 data-t="next7"></h2><div class="days" id="week"></div><p class="note" id="wNote"></p></div>
+  </div>
+</main>
+
+<main id="diary" hidden><section class="hero pg"><div class="wrap"><div class="ph"><span class="phI"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="24" rx="3" fill="none" stroke="#ffd27a" stroke-width="2.2"/><path d="M12 11h8M12 16h8M12 21h5" stroke="#ffd27a" stroke-width="2.2" stroke-linecap="round"/></svg></span><span data-t="diaryTitle"></span></div><p class="phS" data-t="diarySub"></p></div></section>
+<div class="wrap">
+  <div class="card">
+    <h2 data-t="howEyes"></h2>
+    <div class="row" style="margin-top:10px"><button class="ghost" id="helpBtn" aria-haspopup="dialog" data-t="help"></button>
+      <input type="date" id="dDate"></div>
+    <p class="mut" style="margin:8px 0 0" data-t="tapOne"></p>
+    <div id="syms"></div>
+    <label class="chk"><input type="checkbox" id="dMed"> <span data-t="med"></span></label>
+    <h3 style="font-size:1.1rem;margin:14px 0 8px" data-t="notes"></h3>
+    <textarea id="dNote"></textarea>
+    <div class="row" style="margin-top:14px"><button class="big" id="dSave"></button><span id="saved" role="status"></span></div>
+  </div>
+  <div class="card"><h2 data-t="recent"></h2><div class="hist" id="hist"></div></div>
+</div></main>
+
+<div id="help" class="ov" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="helpT" tabindex="-1">
+  <div class="dh"><h2 id="helpT" data-t="helpTitle"></h2><button class="ghost" id="helpX" data-t="close"></button></div>
+  <div id="helpBody"></div>
+  <p style="margin-top:18px"><button class="big" id="helpX2" data-t="closeHelp"></button></p>
+</div></div>
+
+<div id="ttsDlg" class="ov" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="ttsDT" tabindex="-1">
+  <h2 id="ttsDT" data-t="ttsPopT"></h2>
+  <p data-t="ttsPop1"></p><p data-t="ttsPop2"></p>
+  <div class="row" style="margin-top:14px"><button class="big" id="ttsGo" data-t="ttsShow"></button><button class="ghost" id="ttsBasic" data-t="ttsBasic"></button></div>
+</div></div>
+<div id="locDlg" class="ov" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="locTitle" tabindex="-1">
+  <div class="dh"><h2 id="locTitle" data-t="whereT"></h2><button class="ghost" id="locX" data-t="close"></button></div>
+  <h3 data-t="myPlaces"></h3><div class="ql" id="placeList"></div>
+  <h3 data-t="hereT"></h3>
+  <div class="row"><button class="big" id="locGeo" data-t="geoHere"></button><span id="locMsg" class="mut" role="status"></span></div>
+  <form class="qadd" id="nameForm" hidden><input type="text" id="nameIn" maxlength="40" autocomplete="off"><button class="big" type="submit" data-t="savePlace"></button></form>
+  <h3 data-t="searchT"></h3>
+  <form class="qadd" id="locForm"><input type="text" id="locQ" autocomplete="off" maxlength="80"><button class="ghost" type="submit" data-t="search"></button></form>
+  <div class="ql" id="locRes"></div>
+  <p class="note" data-t="searchCredit"></p>
+</div></div>
+<main id="report" hidden><section class="hero pg"><div class="wrap"><div class="ph"><span class="phI"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 25V15M13 25V9M19 25V13M25 25V6" stroke="#ffd27a" stroke-width="3" stroke-linecap="round"/></svg></span><span data-t="repTitle"></span></div><p class="phS" data-t="repSub"></p></div></section>
+<div class="wrap">
+  <div class="card"><h2 data-t="last30"></h2>
+    <p class="mut" style="margin:6px 0 0" data-t="barsExp"></p>
+    <div id="strips"></div></div>
+  <div class="card"><h2 data-t="qTitle"></h2>
+    <p class="mut" style="margin:0" data-t="qSub"></p>
+    <form class="qadd" id="qForm"><input type="text" id="qIn" autocomplete="off" maxlength="300"><button class="big" type="submit" data-t="add"></button></form>
+    <div class="ql" id="qList"></div></div>
+  <div class="card"><h2 data-t="sumTitle"></h2>
+    <p class="mut" style="margin:0 0 10px" data-t="sumSub"></p>
+    <div class="row" style="margin-bottom:10px"><button class="big" id="rCopy" data-t="copyRep"></button><button class="ghost" id="rPrint" data-t="print"></button><span id="rMsg" role="status"></span></div>
+    <pre id="rep"></pre></div>
+</div></main>
+
+<main id="setup" hidden><section class="hero pg"><div class="wrap"><div class="ph"><span class="phI"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#ffd27a" stroke-width="2.2" stroke-linecap="round"><path d="M5 9h22M5 16h22M5 23h22"/></g><g fill="#0b0b0c" stroke="#ffd27a" stroke-width="2.2"><circle cx="11" cy="9" r="3"/><circle cx="21" cy="16" r="3"/><circle cx="14" cy="23" r="3"/></g></svg></span><span data-t="setTitle"></span></div><p class="phS" data-t="setSub"></p></div></section>
+<div class="wrap sett">
+  <h3 class="gt" data-t="gYou"></h3>
+  <div class="grp">
+    <div class="sr"><label for="sName" data-t="name"></label><input type="text" id="sName" autocomplete="off" maxlength="40"></div>
+    <div class="sr"><span class="sl" data-t="langShort"></span><div class="seg" id="langs"><button data-l="no">Norsk</button><button data-l="en">English</button></div></div>
+  </div>
+
+  <h3 class="gt" data-t="gPlace"></h3>
+  <div class="grp">
+    <button class="sr srb" id="sLoc" type="button"><span class="sl" data-t="locSet"></span><span class="sv"><span id="locCur"></span> ›</span></button>
+    <div class="sr"><label for="sTravel"><span data-t="travelShort"></span><small data-t="travelSub"></small></label><div class="unit"><input type="number" id="sTravel" min="0" max="240" inputmode="numeric"><span>min</span></div></div>
+  </div>
+
+  <div id="ttsCard" hidden>
+  <h3 class="gt" data-t="ttsT"></h3>
+  <div class="grp">
+    <p class="ttsStat warn sr" id="ttsStat"></p>
+    <div class="sr"><label for="sVoice" data-t="voice"></label><select id="sVoice"></select></div>
+    <div class="sr srr"><button class="ghost" id="vTry" data-t="voiceTry"></button></div>
+    <details id="ttsGuide" class="sr"><summary id="ttsSum"></summary><div class="ttsBody"><p class="mut" style="margin:0" data-t="ttsIntro"></p>
+      <div class="seg" id="ttsTabs"><button data-p="ios">iPhone / iPad</button><button data-p="pc">Mac / PC</button></div>
+      <ol class="steps" id="ttsSteps"></ol>
+      <p class="note" id="ttsLink" style="margin:0"></p></div></details>
+  </div>
+  </div>
+
+  <h3 class="gt" data-t="callH"></h3>
+  <div class="grp">
+    <div class="sr"><label for="cName" data-t="callName"></label><input type="text" id="cName" autocomplete="off" maxlength="30"></div>
+    <div class="sr"><label for="cNum" data-t="callNum"></label><input type="tel" id="cNum" autocomplete="off" maxlength="20" inputmode="tel"></div>
+  </div>
+  <p class="gn" data-t="callSub"></p>
+
+  <h3 class="gt" data-t="gDisplay"></h3>
+  <div class="grp">
+    <div class="sr"><span class="sl" data-t="bg"></span><div class="seg" id="bgs"><button data-b="dark" data-t="bgDarkS"></button><button data-b="light" data-t="bgLight"></button></div></div>
+    <div class="sr"><span class="sl" data-t="size"></span><div class="seg" id="sizes"></div></div>
+  </div>
+
+  <h3 class="gt" data-t="gData"></h3>
+  <div class="grp">
+    <details class="sr" id="dataBox"><summary data-t="dataSum"></summary><div class="ttsBody">
+      <p class="mut" style="margin:0" data-t="backupSub"></p>
+      <div class="row"><button class="ghost" id="bCopy" data-t="bCopy"></button><button class="ghost" id="bLoad" data-t="bLoad"></button></div>
+      <span id="bMsg" role="status" class="mut"></span>
+      <textarea id="bText" hidden></textarea>
+      <div class="row"><button class="ghost danger" id="bClear" data-t="clear"></button><span id="cMsg" role="status" class="mut"></span></div>
+    </div></details>
+  </div>
+  <p class="gn" data-t="foot"></p>
+</div></main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STR={"appTitle": ["Daylight and eye diary", "Dagslys- og øyedagbok"], "tabToday": ["Today", "I dag"], "tabDiary": ["Diary", "Dagbok"], "tabReport": ["Report", "Rapport"], "tabSetup": ["Settings", "Oppsett"], "loading": ["Working out today's light…", "Regner ut dagens lys…"], "readAloud": ["Read aloud", "Les opp"], "stop": ["Stop", "Stopp"], "g_morning": ["Good morning", "God morgen"], "g_afternoon": ["Good afternoon", "God ettermiddag"], "g_evening": ["Good evening", "God kveld"], "g_night": ["Good night", "God natt"], "curLight": ["Current light level", "Lysnivå nå"], "curGlare": ["Current glare", "Blending nå"], "sun": ["Sun", "Sol"], "hourByHour": ["Today, hour by hour", "I dag, time for time"], "lgBright": ["Brightness (bar height)", "Lysstyrke (høyden på søylen)"], "lgLow": ["Low glare", "Lav blending"], "lgSome": ["Some glare", "Litt blending"], "lgHigh": ["High glare", "Sterk blending"], "lgVery": ["Very high glare", "Svært sterk blending"], "next7": ["Next 7 days", "Neste 7 dager"], "noDaylight": ["No daylight today", "Ingen dagslys i dag"], "noSunrise": ["No sunrise today", "Ingen soloppgang i dag"], "polar": ["Polar night. Keep lights on and avoid going out alone after dark.", "Mørketid. Ha lys på, og unngå å gå ut alene når det er mørkt."], "twOnly": ["Twilight only, from {a} to {b}. Brightest around {c}.", "Bare skumring, fra {a} til {b}. Lysest rundt {c}."], "lightAll": ["Light all day", "Lyst hele dagen"], "stillDark": ["Still dark", "Fortsatt mørkt"], "startsLight": ["It starts getting light at {a}. Sunrise is at {b}.", "Det begynner å lysne kl. {a}. Sola står opp kl. {b}."], "gettingLight": ["Getting light", "Det lysner"], "sunriseAt": ["Sunrise is at {a}.", "Sola står opp kl. {a}."], "leftOf": ["{d} of daylight left", "{d} dagslys igjen"], "headHome": ["Head home by {a} to get there before sunset.", "Dra hjem innen kl. {a} for å rekke det før solnedgang."], "headNow": ["Sunset is at {a}. Head home now if you are out.", "Solnedgang kl. {a}. Dra hjem nå hvis du er ute."], "gettingDark": ["Getting dark", "Det mørkner"], "fullyDark": ["Fully dark at {a}. Use a torch or stay on lit streets.", "Helt mørkt kl. {a}. Bruk lommelykt eller hold deg til opplyste gater."], "darkNow": ["Dark now", "Mørkt nå"], "tomRise": ["Tomorrow's sunrise: {a}.", "Soloppgang i morgen: kl. {a}."], "noRiseTom": ["No sunrise tomorrow.", "Ingen soloppgang i morgen."], "h": ["h", "t"], "aboutLux": ["about {x} lux", "ca. {x} lux"], "ofTen": ["{g} of 10", "{g} av 10"], "ifSunny": [" if sunny", " hvis sol"], "sunDown": ["Down", "Nede"], "lowEyes": ["low, in your eyes", "lav, rett i øynene"], "aboveH": ["above the horizon", "over horisonten"], "twilight": ["twilight", "skumring"], "belowH": ["below horizon", "under horisonten"], "upd": ["Updates every minute · {a}", "Oppdateres hvert minutt · {a}"], "wxFrom": [" · weather from {a}", " · vær fra kl. {a}"], "L0": ["Dark", "Mørkt"], "L1": ["Very dim", "Svært dunkelt"], "L2": ["Dim", "Dunkelt"], "L3": ["Grey daylight", "Grått dagslys"], "L4": ["Bright", "Lyst"], "L5": ["Very bright", "Svært lyst"], "G0": ["Low", "Lav"], "G1": ["Some", "Litt"], "G2": ["High", "Sterk"], "G3": ["Very high", "Svært sterk"], "glareBadge": ["Glare: {g}", "Blending: {g}"], "highAllDay": ["Glare is high all day{s}. Wear sunglasses outside.", "Sterk blending hele dagen{s}. Bruk solbriller ute."], "bestTime": ["Best time to be out{t}:", "Beste tid å være ute{t}:"], "todaySfx": [" (today)", " (i dag)"], "bestAt": ["around {h}:00 · {l}, {g} glare.", "rundt kl. {h}:00 · {l}, {g} blending."], "highGlareLbl": ["High glare:", "Sterk blending:"], "capTip": ["Sunglasses and a cap.", "Solbriller og caps."], "noDayBest": ["<b>No daylight today.</b> If going out, choose lit streets and bring a torch.", "<b>Ingen dagslys i dag.</b> Skal du ut, velg opplyste gater og ta med lommelykt."], "noteLive": ["Brightness and glare are the app's own estimates from the forecast (low, middle and high cloud, fog and rain) and the sun's height. Snow on the ground comes from your setting.", "Lysstyrke og blending er appens egne anslag ut fra værvarselet (lave, middels og høye skyer, tåke og regn) og solhøyden. Snø på bakken hentes fra innstillingen din."], "noteNoWx": ["Live weather is not available here, so glare is shown for a clear sky{s} – the worst case. Cloudy days will be softer.", "Værvarsel er ikke tilgjengelig her, så blendingen vises for klar himmel{s} – det verste tilfellet. Overskyede dager blir mykere."], "withSnow": [" with snow", " med snø"], "fSunrise": ["Sunrise", "Soloppgang"], "fSunset": ["Sunset", "Solnedgang"], "fDark": ["Dark from", "Mørkt fra"], "fDarkSub": ["end of twilight", "når skumringen er over"], "fDay": ["Daylight", "Dagslys"], "vsY": ["{d} min vs yesterday", "{d} min fra i går"], "wNoDay": ["No daylight", "Ingen dagslys"], "wSun": ["Sunglasses {a}", "Solbriller {a}"], "wSome": ["Some glare – keep sunglasses handy", "Litt blending – ha solbrillene klare"], "wSoft": ["Soft light – little glare", "Mykt lys – lite blending"], "wIfSun": ["If sunny: sunglasses {a}", "Hvis sol: solbriller {a}"], "wLittle": ["Little glare expected", "Lite blending ventet"], "cloudy": ["Cloudy", "Overskyet"], "partly": ["Partly cloudy", "Delvis skyet"], "sunny": ["Sunny", "Sol"], "snowGround": ["snow on the ground", "snø på bakken"], "rainDarkShort": ["rain after dark", "regn etter mørkets frembrudd"], "snowDarkShort": ["snow after dark", "snø etter mørkets frembrudd"], "dayLight": ["Daylight {a} to {b}", "Dagslys {a} til {b}"], "noRise": ["The sun does not rise", "Sola står ikke opp"], "darkFrom": [" · dark from {a}", " · mørkt fra {a}"], "tapHide": ["Tap to hide hours", "Trykk for å skjule timene"], "tapShow": ["Tap to see hour by hour", "Trykk for å se time for time"], "wNoteWx": ["Weather data from MET Norway, licensed under CC BY 4.0. Glare and brightness are this app's own estimates based on it. Days further ahead are less certain.", "Værdata fra MET Norway, lisensiert under CC BY 4.0. Blending og lysstyrke er appens egne anslag basert på dataene. Dager lenger frem er mer usikre."], "wNoteNo": ["No weather forecast in this preview, so every day shows the same sunny-day guess. With the forecast on, each day is different.", "Ikke noe værvarsel i denne forhåndsvisningen, så hver dag viser samme anslag for en solrik dag. Med værvarsel blir hver dag ulik."], "rainDark": ["Rain after dark from {a}. Wet roads reflect headlights, so take extra care.", "Regn etter mørkets frembrudd fra kl. {a}. Våte veier reflekterer billys, så vær ekstra forsiktig."], "snowDark": ["Snow after dark from {a}. Slippery and hard to see. Take extra care.", "Snø etter mørkets frembrudd fra kl. {a}. Glatt og vanskelig å se. Vær ekstra forsiktig."], "rainDay": ["Rain expected from {a}.", "Regn ventet fra kl. {a}."], "diaryTitle": ["Your eye diary", "Øyedagboka di"], "diarySub": ["A minute each evening. It helps the doctor see how things change.", "Ett minutt hver kveld. Det hjelper legen å se hvordan ting endrer seg."], "howEyes": ["How were your eyes today?", "Hvordan var øynene i dag?"], "help": ["Help", "Hjelp"], "tapOne": ["Tap one for each. 0 = no problem, 4 = very bad.", "Trykk én for hver. 0 = ingen plager, 4 = svært ille."], "s_vision": ["Blurry vision", "Uklart syn"], "s_floaters": ["Floaters", "Flytere"], "s_glare": ["Glare / light hurts", "Blending / lyset gjør vondt"], "s_night": ["Seeing in the dark", "Syn i mørket"], "s_pain": ["Eye pain or redness", "Smerter eller rødhet i øyet"], "lv0": ["0 None", "0 Ingen"], "lv1": ["1 Mild", "1 Lett"], "lv2": ["2 Some", "2 Noe"], "lv3": ["3 Bad", "3 Ille"], "lv4": ["4 Very bad", "4 Svært ille"], "med": ["Took my medicine as planned", "Tok medisinen som planlagt"], "notes": ["Notes", "Notater"], "notePh": ["Anything else: new floaters, a fall, a bad night, side effects…", "Annet: nye flytere, et fall, en dårlig natt, bivirkninger…"], "saveToday": ["Save today", "Lagre i dag"], "saveDay": ["Save this day", "Lagre denne dagen"], "notSaved": ["Not saved yet", "Ikke lagret ennå"], "savedEarlier": ["Saved earlier", "Lagret tidligere"], "savedOk": ["Saved ✓", "Lagret ✓"], "saveFail": ["Could not save on this device. Copy a backup in Settings.", "Kunne ikke lagre på denne enheten. Kopier en sikkerhetskopi under Innstillinger."], "recent": ["Recent entries", "Siste notater"], "noEntries": ["No entries yet. Fill in the form above.", "Ingen notater ennå. Fyll ut skjemaet over."], "medOk": ["Medicine ✓", "Medisin ✓"], "helpTitle": ["How the diary works", "Slik fungerer dagboka"], "close": ["Close", "Lukk"], "closeHelp": ["Close help", "Lukk hjelpen"], "repTitle": ["Your report", "Rapporten din"], "repSub": ["The last 30 days at a glance, ready for the eye doctor.", "De siste 30 dagene på ett blikk, klar for øyelegen."], "last30": ["Last 30 days", "Siste 30 dager"], "barsExp": ["Each bar is one day. Taller means worse. Gaps mean no entry.", "Hver søyle er én dag. Høyere betyr verre. Hull betyr at dagen mangler."], "avg": ["avg {a}", "snitt {a}"], "noData": ["no data", "ingen data"], "qTitle": ["Questions for the doctor", "Spørsmål til legen"], "qSub": ["Write down questions as they come up. They are added to the report. Tick the box when you have asked one.", "Skriv ned spørsmål når du kommer på dem. De legges til i rapporten. Huk av når du har spurt."], "qPh": ["Write a question…", "Skriv et spørsmål…"], "add": ["Add", "Legg til"], "asked": ["Asked", "Spurt"], "remove": ["Remove", "Fjern"], "noQ": ["No questions yet.", "Ingen spørsmål ennå."], "sumTitle": ["Summary for the eye doctor", "Oppsummering til øyelegen"], "sumSub": ["Copy it into an email or show it on the phone at the appointment.", "Kopier den inn i en e-post, eller vis den på telefonen hos legen."], "copyRep": ["Copy report", "Kopier rapport"], "print": ["Print", "Skriv ut"], "copied": ["Copied ✓", "Kopiert ✓"], "copyFail": ["Could not copy. Select the text and copy it by hand.", "Kunne ikke kopiere. Merk teksten og kopier den selv."], "printFail": ["If nothing opened, use Copy instead.", "Hvis ingenting åpnet seg, bruk Kopier i stedet."], "r_title": ["EYE SYMPTOM DIARY – {a} to {b}", "ØYEDAGBOK – {a} til {b}"], "r_scale": ["Scale: 0 = none, 4 = very bad", "Skala: 0 = ingen, 4 = svært ille"], "r_days": ["Days with an entry: {n} of 30", "Dager med notat: {n} av 30"], "r_med": ["Medicine taken as planned: {a} of {b} logged days", "Medisin tatt som planlagt: {a} av {b} registrerte dager"], "r_avg": ["AVERAGE (last 30 days → change from the 30 days before)", "GJENNOMSNITT (siste 30 dager → endring fra de 30 dagene før)"], "r_vs": ["vs", "mot"], "r_bad": ["BAD DAYS (any symptom 3 or 4)", "DÅRLIGE DAGER (et symptom på 3 eller 4)"], "r_notes": ["OTHER NOTES", "ANDRE NOTATER"], "r_q": ["QUESTIONS FOR THE DOCTOR", "SPØRSMÅL TIL LEGEN"], "setTitle": ["Settings", "Innstillinger"], "setSub": ["Make the app fit you.", "Tilpass appen til deg."], "lang": ["Language / Språk", "Språk / Language"], "name": ["Name", "Navn"], "nameSub": ["Used in the greeting on the Today page.", "Brukes i hilsenen på I dag-siden."], "city": ["City", "By"], "custom": ["Custom place", "Eget sted"], "lat": ["Latitude", "Breddegrad"], "lon": ["Longitude", "Lengdegrad"], "geo": ["Use my location", "Bruk min posisjon"], "geoNA": ["Location isn't available here. Search for the place below instead.", "Posisjon er ikke tilgjengelig her. Søk etter stedet under i stedet."], "geoFind": ["Finding you…", "Finner deg…"], "geoOk": ["Done ✓", "Ferdig ✓"], "geoNo": ["Location isn't allowed. Search for the place below, or allow location for this site in the phone's settings.", "Posisjon er ikke tillatt. Søk etter stedet under, eller tillat posisjon for denne nettsiden i telefonens innstillinger."], "travel": ["Time needed to get home (minutes)", "Tid du trenger for å komme hjem (minutter)"], "travelSub": ["For “Head home by”", "Til «Dra hjem innen»"], "snow": ["Snow on the ground", "Snø på bakken"], "snowSub": ["Slide to match what it looks like outside. Snow reflects the sun, so this changes the glare levels.", "Dra så den passer med hvordan det ser ut ute. Snø reflekterer sola, så dette endrer blendingen."], "sn0": ["None", "Ingen"], "sn1": ["A little", "Litt"], "sn2": ["Thin layer", "Tynt lag"], "sn3": ["Deep snow", "Mye snø"], "noWxShort": [" · no live weather here, sunny-sky guess", " · ikke værvarsel her, anslag for sol"], "bg": ["Background", "Bakgrunn"], "bgDark": ["Dark (recommended)", "Mørk (anbefalt)"], "bgLight": ["Light", "Lys"], "bgSub": ["Dark is easier for light-sensitive eyes. Pick light if text is easier to read that way.", "Mørk er lettere for lysfølsomme øyne. Velg lys hvis teksten er lettere å lese da."], "size": ["Text size", "Tekststørrelse"], "backup": ["Backup", "Sikkerhetskopi"], "backupSub": ["Diary entries and questions are saved only on this phone or computer. Copy a backup now and then and keep it somewhere safe.", "Notater og spørsmål lagres bare på denne telefonen eller datamaskinen. Kopier en sikkerhetskopi av og til, og ta vare på den."], "bCopy": ["Copy backup", "Kopier sikkerhetskopi"], "bLoad": ["Restore from backup", "Gjenopprett fra sikkerhetskopi"], "bPh": ["Paste a backup here, then press Restore", "Lim inn en sikkerhetskopi her, og trykk Gjenopprett"], "bPaste": ["Paste, then press Restore again", "Lim inn, og trykk Gjenopprett igjen"], "restored": ["Restored {n} entries ✓", "Gjenopprettet {n} notater ✓"], "notBackup": ["That does not look like a backup.", "Dette ser ikke ut som en sikkerhetskopi."], "clear": ["Delete all diary entries", "Slett alle notater i dagboka"], "clearYes": ["Yes, delete everything", "Ja, slett alt"], "clearWarn": ["This cannot be undone. Press again to confirm.", "Dette kan ikke angres. Trykk igjen for å bekrefte."], "cleared": ["All entries deleted ✓", "Alle notater er slettet ✓"], "foot": ["Sun times are calculated on the device and can be a minute or two off. This diary is a record to show the doctor. It does not diagnose anything. Contact the eye clinic about sudden changes in vision.", "Soltidene regnes ut på enheten og kan bomme med et minutt eller to. Dagboka er et notat å vise legen. Den stiller ingen diagnose. Kontakt øyeklinikken ved plutselige endringer i synet."], "voice": ["Reading voice", "Opplesningsstemme"], "voiceAuto": ["Automatic", "Automatisk"], "voiceTry": ["Try voice", "Prøv stemmen"], "voiceSub": ["Voices come from the phone. For a natural voice, download a female Premium or Enhanced voice on the phone first (see below the button), then pick it here or leave it on Automatic.", "Stemmene kommer fra telefonen. For en naturlig stemme, last ned en kvinnestemme merket Premium eller Forbedret på telefonen først, og velg den her eller la den stå på Automatisk."], "voiceSample": ["Hello. I will read today's light and weather for you.", "Hei. Jeg leser opp dagens lys og vær for deg."], "voiceNone": ["None found", "Ingen funnet"], "locSet": ["Current place", "Valgt sted"], "locChange": ["Change place", "Bytt sted"], "locSetSub": ["You can also tap the place name at the top of the app.", "Du kan også trykke på stedsnavnet øverst i appen."], "whereT": ["Where are you?", "Hvor er du?"], "myPlaces": ["My places", "Mine steder"], "home": ["Home", "Hjemme"], "nowHere": ["here now", "her nå"], "hereT": ["Away from home?", "Borte hjemmefra?"], "geoHere": ["Use where I am now", "Bruk der jeg er nå"], "savePlace": ["Save place", "Lagre stedet"], "cabin": ["Cabin", "Hytta"], "searchT": ["Or search for a place", "Eller søk etter et sted"], "searchPh": ["e.g. Geilo, Voss, Alicante", "f.eks. Geilo, Voss, Alicante"], "search": ["Search", "Søk"], "searching": ["Searching…", "Søker…"], "noHits": ["No places found. Try another spelling.", "Fant ingen steder. Prøv en annen stavemåte."], "searchFail": ["Search is not available here. It works when the app runs on its own website.", "Søk er ikke tilgjengelig her. Det virker når appen kjører på sin egen nettside."], "searchCredit": ["Place search by Open-Meteo (GeoNames data).", "Stedssøk fra Open-Meteo (data fra GeoNames)."], "lvn0": ["None", "Ingen"], "lvn1": ["Mild", "Lett"], "lvn2": ["Some", "Noe"], "lvn3": ["Bad", "Ille"], "lvn4": ["Very bad", "Svært ille"], "under1": ["under 1 lux", "under 1 lux"], "ttsT": ["Read aloud", "Opplesning"], "ttsIntro": ["Read Aloud uses a voice that is built into your phone. A basic voice sounds robotic, but you can download a natural female voice for free. It takes about 2 minutes and needs Wi-Fi.", "Opplesning bruker en stemme som er innebygd i telefonen. En enkel stemme høres robotaktig ut, men du kan laste ned en naturlig kvinnestemme gratis. Det tar ca. 2 minutter og krever Wi-Fi."], "ttsOk": ["Ready ✓ Using the natural voice “{v}”.", "Klar ✓ Bruker den naturlige stemmen «{v}»."], "ttsWarn": ["Only a basic voice is installed. Follow the steps below for a nicer voice.", "Bare en enkel stemme er installert. Følg stegene under for en finere stemme."], "ttsShowGuide": ["Show setup guide", "Vis veiledningen"], "ttsHideGuide": ["Hide setup guide", "Skjul veiledningen"], "ttsGuideT": ["How to get a nicer voice", "Slik får du en finere stemme"], "ttsMore": ["More help from the phone maker", "Mer hjelp fra telefonprodusenten"], "ttsPopT": ["Make the voice sound nicer", "Gjør stemmen finere"], "ttsPop1": ["Your phone only has a basic voice right now, so Read Aloud will sound robotic.", "Telefonen har bare en enkel stemme nå, så opplesningen vil høres robotaktig ut."], "ttsPop2": ["You can download a natural female voice for free in about 2 minutes. I'll show you how, step by step.", "Du kan laste ned en naturlig kvinnestemme gratis på ca. 2 minutter. Jeg viser deg hvordan, steg for steg."], "ttsShow": ["Show me how", "Vis meg hvordan"], "ttsBasic": ["Use the basic voice", "Bruk den enkle stemmen"], "callH": ["Quick call button", "Ringeknapp"], "callSub": ["Fill in both to show a call button at the top of the app. Leave empty to hide it.", "Fyll ut begge for å vise en ringeknapp øverst i appen. La feltene stå tomme for å skjule den."], "callName": ["Name on the button", "Navn på knappen"], "callNum": ["Phone number", "Telefonnummer"], "callNamePh": ["e.g. Tom", "f.eks. Tom"], "callNumPh": ["e.g. 912 34 567", "f.eks. 912 34 567"], "callBtn": ["Call {n}", "Ring {n}"], "gYou": ["You", "Deg"], "gPlace": ["Place", "Sted"], "gDisplay": ["Screen", "Skjerm"], "gData": ["Your data", "Dataene dine"], "langShort": ["Language", "Språk"], "travelShort": ["Time to get home", "Tid hjem"], "bgDarkS": ["Dark", "Mørk"], "dataSum": ["Backup and delete", "Sikkerhetskopi og sletting"], "diaryDate": ["Diary date", "Dato"]};
+const HELP={"en": "<p>Every evening, tap one number for each question. <b>0 means no problem, 4 means very bad.</b> Always compare with what is normal for <i>you</i> on a good day, not with perfect eyes. Then press <b>Save</b>.</p><h3>What the numbers mean</h3><h4>Blurry vision</h4><p class=\"mut\">Compare with your normal vision, not perfect vision.</p><ol start=\"0\"><li><b>0</b> Normal for you.</li><li><b>1</b> A little blurrier than usual. You can still read and do everything as normal.</li><li><b>2</b> Clearly blurry. Reading is harder or you need bigger text.</li><li><b>3</b> Hard to read or to recognise faces. Everyday tasks take longer.</li><li><b>4</b> Much worse than usual. You struggle with normal everyday tasks.</li></ol><h4>Floaters</h4><p class=\"mut\">Spots, threads or cobwebs that drift across your vision.</p><ol start=\"0\"><li><b>0</b> None, or no more than usual.</li><li><b>1</b> A few. You notice them now and then.</li><li><b>2</b> More than usual. You notice them often.</li><li><b>3</b> Many. They get in the way of reading or seeing.</li><li><b>4</b> A sudden shower of new floaters, or a shadow or curtain over your vision. Contact the eye clinic the same day.</li></ol><h4>Glare / light hurts</h4><p class=\"mut\">How comfortable light feels: sun, snow, lamps, screens and car headlights.</p><ol start=\"0\"><li><b>0</b> Light feels comfortable.</li><li><b>1</b> You squint a bit in bright light.</li><li><b>2</b> You need sunglasses outside or have to look away from bright light.</li><li><b>3</b> Indoor lights or screens feel uncomfortable too.</li><li><b>4</b> Light hurts. You need to stay in a dim room.</li></ol><h4>Seeing in the dark</h4><p class=\"mut\">How well you see in dim rooms, at dusk and at night.</p><ol start=\"0\"><li><b>0</b> Normal for you.</li><li><b>1</b> Your eyes take a bit longer to adjust in the dark.</li><li><b>2</b> Dim rooms and dusk are hard. You need extra light.</li><li><b>3</b> You avoid going out after dark.</li><li><b>4</b> You can barely see in dim light, even indoors.</li></ol><h4>Eye pain or redness</h4><p class=\"mut\">Birdshot is usually painless, so pain or redness is worth telling your doctor about.</p><ol start=\"0\"><li><b>0</b> None.</li><li><b>1</b> Mild irritation or slight redness.</li><li><b>2</b> Noticeable pain or redness that comes and goes.</li><li><b>3</b> Painful or red most of the day.</li><li><b>4</b> Strong pain, or very red eyes. Contact the eye clinic the same day.</li></ol><h3>Questions</h3><details><summary>When should I fill it in?</summary><p>Once a day, in the evening, thinking about the whole day. Missed a day? Pick that date at the top and fill it in later.</p></details><details><summary>I tapped the wrong number.</summary><p>Tap the right number instead. Tap the same number again to remove it. Then press Save again. Saving again replaces the old entry for that day.</p></details><details><summary>I'm not sure what to pick.</summary><p>Choose the number that feels closest. If you really can't tell, leave it empty. There's no wrong answer.</p></details><details><summary>How do I know it saved?</summary><p>You see <b>Saved ✓</b> next to the button, and the day appears under Recent entries.</p></details><details><summary>What should I write in the notes?</summary><p>Anything that might matter: a new symptom, a fall or near-fall, a very sunny or snowy day, a bad night's sleep, a cold, side effects, a missed dose.</p></details>", "no": "<p>Hver kveld trykker du ett tall for hvert spørsmål. <b>0 betyr ingen plager, 4 betyr svært ille.</b> Sammenlign alltid med det som er normalt for <i>deg</i> på en god dag, ikke med perfekte øyne. Trykk så <b>Lagre</b>.</p><h3>Hva tallene betyr</h3><h4>Uklart syn</h4><p class=\"mut\">Sammenlign med ditt vanlige syn, ikke med perfekt syn.</p><ol start=\"0\"><li><b>0</b> Normalt for deg.</li><li><b>1</b> Litt mer uklart enn vanlig. Du kan fortsatt lese og gjøre alt som normalt.</li><li><b>2</b> Tydelig uklart. Det er tyngre å lese, eller du trenger større tekst.</li><li><b>3</b> Vanskelig å lese eller kjenne igjen ansikter. Hverdagsting tar lengre tid.</li><li><b>4</b> Mye verre enn vanlig. Du sliter med vanlige hverdagsoppgaver.</li></ol><h4>Flytere</h4><p class=\"mut\">Prikker, tråder eller spindelvev som driver over synsfeltet.</p><ol start=\"0\"><li><b>0</b> Ingen, eller ikke flere enn vanlig.</li><li><b>1</b> Noen få. Du legger merke til dem av og til.</li><li><b>2</b> Flere enn vanlig. Du legger ofte merke til dem.</li><li><b>3</b> Mange. De er i veien når du leser eller ser.</li><li><b>4</b> En plutselig dusj av nye flytere, eller en skygge eller et forheng over synet. Kontakt øyeklinikken samme dag.</li></ol><h4>Blending / lyset gjør vondt</h4><p class=\"mut\">Hvor behagelig lyset føles: sol, snø, lamper, skjermer og billys.</p><ol start=\"0\"><li><b>0</b> Lyset føles behagelig.</li><li><b>1</b> Du myser litt i sterkt lys.</li><li><b>2</b> Du trenger solbriller ute, eller må se bort fra sterkt lys.</li><li><b>3</b> Lys innendørs eller skjermer føles også ubehagelig.</li><li><b>4</b> Lyset gjør vondt. Du må være i et dempet rom.</li></ol><h4>Syn i mørket</h4><p class=\"mut\">Hvor godt du ser i dunkle rom, i skumringen og om natta.</p><ol start=\"0\"><li><b>0</b> Normalt for deg.</li><li><b>1</b> Øynene bruker litt lengre tid på å venne seg til mørket.</li><li><b>2</b> Dunkle rom og skumring er vanskelig. Du trenger ekstra lys.</li><li><b>3</b> Du unngår å gå ut når det er mørkt.</li><li><b>4</b> Du ser nesten ikke i dunkelt lys, selv innendørs.</li></ol><h4>Smerter eller rødhet i øyet</h4><p class=\"mut\">Birdshot gjør vanligvis ikke vondt, så smerter eller rødhet er verdt å fortelle legen om.</p><ol start=\"0\"><li><b>0</b> Ingen.</li><li><b>1</b> Lett irritasjon eller litt rødhet.</li><li><b>2</b> Merkbar smerte eller rødhet som kommer og går.</li><li><b>3</b> Vondt eller rødt mesteparten av dagen.</li><li><b>4</b> Sterke smerter eller svært røde øyne. Kontakt øyeklinikken samme dag.</li></ol><h3>Spørsmål</h3><details><summary>Når skal jeg fylle ut?</summary><p>Én gang om dagen, om kvelden, og tenk på hele dagen. Glemt en dag? Velg datoen øverst og fyll ut senere.</p></details><details><summary>Jeg trykket på feil tall.</summary><p>Trykk på riktig tall i stedet. Trykk på samme tall igjen for å fjerne det. Trykk så Lagre igjen. Den nye lagringen erstatter den gamle for den dagen.</p></details><details><summary>Jeg er usikker på hva jeg skal velge.</summary><p>Velg tallet som føles nærmest. Hvis du virkelig ikke vet, la det stå tomt. Det finnes ikke noe feil svar.</p></details><details><summary>Hvordan vet jeg at det er lagret?</summary><p>Du ser <b>Lagret ✓</b> ved knappen, og dagen dukker opp under Siste notater.</p></details><details><summary>Hva skal jeg skrive i notatene?</summary><p>Alt som kan ha betydning: et nytt symptom, et fall eller nesten-fall, en veldig solrik eller snørik dag, en dårlig natt, forkjølelse, bivirkninger, en glemt dose.</p></details>"};
+const STEPS={"en": {"ios": ["Open the <b>Settings</b> app on your phone (the grey gear).", "Tap the <b>search bar</b> at the top and type <b>Voices</b>. Tap <b>Voices</b> in the results. (Or go to <b>Accessibility → Spoken Content → Voices</b>.)", "Tap your language: <b>Norwegian</b> for Norsk, or <b>English</b>.", "Norwegian: tap <b>Nora</b>. English: tap <b>Zoe</b> or <b>Ava</b>.", "Tap the <b>download (cloud) icon</b> next to the <b>Enhanced</b> or <b>Premium</b> version. Wait until it has finished.", "Come back to this app and press <b>Try voice</b> below. The box above should turn green."], "pc": ["<b>Mac:</b> open <b>System Settings → Accessibility → Spoken Content</b>, click <b>System voice → Manage Voices…</b>, open Norwegian or English and download <b>Nora (Enhanced)</b>, <b>Zoe</b> or <b>Ava (Premium)</b>.", "<b>Windows:</b> open <b>Settings → Time & language → Speech</b> and click <b>Add voices</b>. Choose Norwegian (Bokmål) or English. In the Edge browser, natural online voices are usually there already.", "Come back to this app and press <b>Try voice</b> below."]}, "no": {"ios": ["Åpne <b>Innstillinger</b>-appen på telefonen (det grå tannhjulet).", "Trykk på <b>søkefeltet</b> øverst og skriv <b>Stemmer</b>. Trykk på <b>Stemmer</b> i resultatene. (Eller gå til <b>Tilgjengelighet → Opplest innhold → Stemmer</b>.)", "Trykk på språket ditt: <b>Norsk</b> eller <b>Engelsk</b>.", "Norsk: trykk på <b>Nora</b>. Engelsk: trykk på <b>Zoe</b> eller <b>Ava</b>.", "Trykk på <b>nedlastingsikonet (skyen)</b> ved siden av versjonen merket <b>Forbedret</b> eller <b>Premium</b>. Vent til den er ferdig.", "Gå tilbake til denne appen og trykk <b>Prøv stemmen</b> under. Boksen over skal bli grønn."], "pc": ["<b>Mac:</b> åpne <b>Systeminnstillinger → Tilgjengelighet → Opplest innhold</b>, klikk <b>Systemstemme → Administrer stemmer…</b>, åpne norsk eller engelsk og last ned <b>Nora (forbedret)</b>, <b>Zoe</b> eller <b>Ava (Premium)</b>.", "<b>Windows:</b> åpne <b>Innstillinger → Tid og språk → Tale</b> og klikk <b>Legg til stemmer</b>. Velg norsk (bokmål) eller engelsk. I Edge-nettleseren finnes det vanligvis naturlige nettstemmer allerede.", "Gå tilbake til denne appen og trykk <b>Prøv stemmen</b> under."]}};
+const LINKS={ios:['https://support.apple.com/111798','https://support.apple.com/no-no/111798'],pc:null};
+const devLang=/^(nb|nn|no)\b/i.test(navigator.language||'')?'no':'en';
+let S=Object.assign({name:"Jane",city:"Bergen",lat:60.3913,lon:5.3221,travel:30,snow:false,size:1,lang:devLang},store.get('bsd.settings',{}));
+if(S.city==='Custom place')S.city='custom';
+if(!Array.isArray(S.places)||!S.places.length)S.places=[{name:S.city==='custom'?'Home':S.city,lat:+S.lat,lon:+S.lon,home:true}];
+if(S.city==='custom')S.city=S.places[0].name;
+if(S.snowLv==null)S.snowLv=S.snow?3:0;
+const L=()=>S.lang==='no'?1:0;
+const t=(k,v={})=>{let s=(STR[k]||[k,k])[L()];for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+const loc=()=>S.lang==='no'?'nb-NO':'en-GB';
+const SYMS=["vision","floaters","glare","night","pain"];
+let D=store.get('bsd.diary.v1',{});
+let Qs=store.get('bsd.questions.v1',[]);
+let wx=null,wxAt=null;
+
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fromKey=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const hh=h=>String(h).padStart(2,'0')+':00';
+const dur=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60);return (h?h+' '+t('h')+' ':'')+(m%60)+' min'};
+const dfmt=(d,o)=>d.toLocaleDateString(loc(),o);
+
+// NOAA solar position
+const R=Math.PI/180;
+function elev(t,lat,lon){
+  const jd=t/86400000+2440587.5,T=(jd-2451545)/36525;
+  const L0=(280.46646+T*(36000.76983+T*0.0003032))%360;
+  const M=357.52911+T*(35999.05029-0.0001537*T);
+  const e=0.016708634-T*(0.000042037+0.0000001267*T);
+  const C=Math.sin(M*R)*(1.914602-T*(0.004817+0.000014*T))+Math.sin(2*M*R)*(0.019993-0.000101*T)+Math.sin(3*M*R)*0.000289;
+  const om=125.04-1934.136*T,lam=L0+C-0.00569-0.00478*Math.sin(om*R);
+  const eps=23+(26+(21.448-T*(46.815+T*(0.00059-T*0.001813)))/60)/60+0.00256*Math.cos(om*R);
+  const dec=Math.asin(Math.sin(eps*R)*Math.sin(lam*R));
+  const y=Math.tan(eps*R/2)**2;
+  const eq=4*(y*Math.sin(2*L0*R)-2*e*Math.sin(M*R)+4*e*y*Math.sin(M*R)*Math.cos(2*L0*R)-0.5*y*y*Math.sin(4*L0*R)-1.25*e*e*Math.sin(2*M*R))/R;
+  const ut=((t/60000)%1440+1440)%1440;
+  const tst=((ut+eq+4*lon)%1440+1440)%1440;
+  const ha=tst/4-180;
+  const cz=Math.sin(lat*R)*Math.sin(dec)+Math.cos(lat*R)*Math.cos(dec)*Math.cos(ha*R);
+  return 90-Math.acos(Math.max(-1,Math.min(1,cz)))/R;
+}
+function profile(day){
+  const t0=new Date(day.getFullYear(),day.getMonth(),day.getDate()).getTime();
+  const n=Math.round((new Date(day.getFullYear(),day.getMonth(),day.getDate()+1).getTime()-t0)/60000);
+  const E=[];for(let i=0;i<=n;i++)E.push(elev(t0+i*60000,S.lat,S.lon));
+  const cross=(th,up)=>{for(let i=1;i<=n;i++){if(up?(E[i-1]<th&&E[i]>=th):(E[i-1]>=th&&E[i]<th))return i}return null};
+  let dayM=0,low=0,max=-90,maxAt=0,min=90;
+  for(let i=0;i<n;i++){if(E[i]>-0.833){dayM++;if(E[i]<15)low++}if(E[i]>max){max=E[i];maxAt=i}if(E[i]<min)min=E[i]}
+  return{E,n,rise:cross(-0.833,1),set:cross(-0.833,0),dawn:cross(-6,1),dusk:cross(-6,0),dayM,low,max,maxAt,min};
+}
+
+const GL=[[0,'G0','var(--g0)','#fff'],[3,'G1','var(--g1)','#fff'],[6,'G2','var(--g2)','#111'],[8,'G3','var(--g3)','#111']];
+const gInfo=g=>{let r=GL[0];for(const x of GL)if(g>=x[0])r=x;return r};
+const gName=g=>t(gInfo(g)[1]);
+const LLv=[[0,'L0'],[10,'L1'],[200,'L2'],[2000,'L3'],[15000,'L4'],[40000,'L5']];
+const lInfo=l=>{let r=LLv[0];for(const x of LLv)if(l>=x[0])r=x;return t(r[1])};
+const lvl=l=>Math.max(0,Math.min(10,Math.log10(l+1)*2));
+const snowSeason=()=>{const mo=new Date().getMonth()+1,n=Math.abs(+S.lat)>=65;return n?(mo>=10||mo<=5):(mo>=11||mo<=4)};
+const snowLv=()=>snowSeason()?(S.snowLv|0):0;
+const hk=(d,h)=>key(d)+'T'+String(h).padStart(2,'0');
+function clearLux(e){if(e<=-12)return 0.002;if(e<=-6)return 10**(0.5+(e+6)/6*3);if(e<=0)return 10**(2.6+e/6*2.1);return Math.max(400,128000*Math.sin(e*R)**1.15)}
+function luxAt(e,w){
+  if(e<=0||!w)return clearLux(e)*(w&&e>-6?1-0.7*((w.block??w.cloud)/100)**2:1);
+  if(w.rad!=null&&e>2)return Math.max(clearLux(0)*(1-0.7*((w.block??w.cloud)/100)**2),w.rad*110);
+  return clearLux(e)*(1-0.75*((w.block??w.cloud)/100)**3.4);
+}
+function glareAt(e,w){
+  if(e<=0)return 0;
+  const eye=e<3?0.75:e<=25?1:e<=45?0.6:0.35;
+  const clear=w?1-(w.block??w.cloud)/100:1;
+  const lv=snowLv(),sf=[0.65,0.78,0.9,1][lv];
+  return Math.round(Math.min(10,10*eye*(0.12+0.88*clear)*sf+lv*0.8*(1-clear)));
+}
+function hours(d){
+  const p=profile(d),out=[];
+  for(let h=0;h<24;h++){const e=p.E[Math.min(p.n,h*60+30)];const w=wx?wx[hk(d,h)]||null:null;out.push({h,e,w,lux:luxAt(e,w),g:glareAt(e,w)})}
+  return{p,H:out};
+}
+// wet hours after dark, between 06 and 23, from now on (today) or whole day
+function wetDark(H,fromH){
+  const r=H.filter(x=>x.h>=Math.max(6,fromH)&&x.h<=22&&x.e<-0.833&&x.w&&(x.w.pr>=0.2||x.w.sf>=0.1));
+  if(!r.length)return null;const snow=r.some(x=>x.w.sf>=0.1&&x.w.temp!=null&&x.w.temp<=1);
+  return{h:r[0].h,snow};
+}
+// weather: MET Norway Locationforecast (compact). Cached per MET's Expires header.
+const WXK='bsd.wx.met.v2';
+const blockOf=I=>{const lo=(I.cloud_area_fraction_low??null),md=(I.cloud_area_fraction_medium??null),hi=(I.cloud_area_fraction_high??null),fog=I.fog_area_fraction??0;
+  if(lo==null||md==null||hi==null)return Math.max(I.cloud_area_fraction??50,fog);
+  const pass=(1-lo/100)*(1-0.85*md/100)*(1-0.35*hi/100)*(1-fog/100);return Math.round(100*(1-pass))};
+const c4=x=>(Math.trunc(x*1e4)/1e4).toFixed(4);
+function parseMet(j){
+  const m={},ts=j.properties.timeseries;
+  ts.forEach((x,i)=>{
+    const d=new Date(x.time),I=x.data.instant.details,n1=x.data.next_1_hours,n6=x.data.next_6_hours,n12=x.data.next_12_hours;
+    let span=1,pr=0,sym='';
+    if(n1){pr=n1.details?.precipitation_amount??0;sym=n1.summary?.symbol_code||''}
+    else if(n6){span=6;pr=(n6.details?.precipitation_amount??0)/6;sym=n6.summary?.symbol_code||''}
+    else if(n12){span=12;sym=n12.summary?.symbol_code||''}
+    const nx=ts[i+1];if(nx)span=Math.max(1,Math.min(span,Math.round((new Date(nx.time)-d)/36e5)));
+    const snowy=/snow|sleet/.test(sym);
+    for(let k=0;k<span;k++){const dk=new Date(d.getTime()+k*36e5),kk=hk(dk,dk.getHours());
+      if(!m[kk])m[kk]={cloud:I.cloud_area_fraction??50,block:Math.max(blockOf(I),pr>=0.3?85:0),temp:I.air_temperature??null,pr,sf:snowy?pr:0,snow:0,rad:null,sym}}
+  });
+  return m;
+}
+async function loadWx(){
+  const lat=c4(+S.lat),lon=c4(+S.lon),c=store.get(WXK,null),same=c&&c.lat===lat&&c.lon===lon&&Date.now()-c.at<24*36e5;
+  try{
+    if(same){if(!wx){wx=parseMet(c.j);wxAt=new Date(c.at)}if(Date.now()<c.exp){renderToday();return}}
+    const ctl=new AbortController();setTimeout(()=>ctl.abort(),10000);
+    const r=await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=${lat}&lon=${lon}`,{cache:'no-cache',signal:ctl.signal});
+    if(!r.ok)throw 0;const j=await r.json();
+    const exp=Date.parse(r.headers.get('Expires')||'')||Date.now()+30*6e4;
+    wx=parseMet(j);wxAt=new Date();
+    store.set(WXK,{lat,lon,j,exp,at:Date.now()});
+  }catch(e){if(!wx)wx=false}
+  renderToday();
+}
+const win=p=>{if(p.dawn===null&&p.dusk===null)return p.max>-6?[0,24]:[8,17];const a=p.dawn!==null?Math.max(0,Math.floor(p.dawn/60)-1):0,b=p.dusk!==null?Math.min(24,Math.ceil(p.dusk/60)+1):24;return b-a<8?[Math.max(0,a-1),Math.min(24,b+1)]:[a,b]};
+const cut=(H,r)=>H.filter(x=>x.h>=r[0]&&x.h<r[1]);
+const bars=(H,c)=>H.map(x=>`<div class="${x.h===c?'cur':''}" title="${hh(x.h)} ${esc(lInfo(x.lux))}, ${x.g}/10"><i class="b ${x.e>0?'':'dk'}" style="height:${(lvl(x.lux)/10*100*0.8).toFixed(0)}%"></i><i class="g" style="background:${x.g?gInfo(x.g)[2]:'var(--line)'}"></i></div>`).join('');
+const labs=(H,c)=>{const st=H.length<=13?1:H.length<=18?2:3;return H.map(x=>`<span class="${x.h===c?'c':''}">${x.h%st===0?String(x.h).padStart(2,'0'):''}</span>`).join('')};
+const open=new Set();
+
+const LINES={"morning": [["This is the day which the Lord hath made; we will rejoice and be glad in it.", "Psalm 118:24"], ["The journey of a thousand miles begins with a single step.", "Lao Tzu"], ["Fall seven times, stand up eight.", "Japanese proverb"], ["What stands in the way becomes the way.", "Marcus Aurelius"], ["Life is either a daring adventure or nothing.", "Helen Keller"], ["I am the master of my fate, I am the captain of my soul.", "William Ernest Henley"], ["I am not afraid of storms, for I am learning how to sail my ship.", "Louisa May Alcott"], ["Turn your face to the sun and the shadows fall behind you.", "Māori proverb"], ["There is no bad weather, only bad clothes.", "Norwegian saying"], ["The Lord is my light and my salvation; whom shall I fear?", "Psalm 27:1"], ["They that wait upon the Lord shall renew their strength; they shall mount up with wings as eagles.", "Isaiah 40:31"], ["His compassions fail not. They are new every morning.", "Lamentations 3:22–23"], ["Be strong and of a good courage; be not afraid.", "Joshua 1:9"], ["I can do all things through Christ which strengtheneth me.", "Philippians 4:13"], ["Strength and honour are her clothing; and she shall rejoice in time to come.", "Proverbs 31:25"], ["She girdeth her loins with strength, and strengtheneth her arms.", "Proverbs 31:17"], ["Write it on your heart that every day is the best day in the year.", "Ralph Waldo Emerson"], ["Only that day dawns to which we are awake.", "Henry David Thoreau"], ["Every morning was a cheerful invitation to make my life of equal simplicity.", "Henry David Thoreau"], ["Begin at once to live, and count each separate day as a separate life.", "Seneca"], ["While we are postponing, life speeds by.", "Seneca"], ["It is not because things are difficult that we do not dare; it is because we do not dare that they are difficult.", "Seneca"], ["Dwell on the beauty of life. Watch the stars, and see yourself running with them.", "Marcus Aurelius"], ["At dawn, when you have trouble getting out of bed, tell yourself: I have to go to work, as a human being.", "Marcus Aurelius"], ["Act as if what you do makes a difference. It does.", "William James"], ["Be not afraid of life. Believe that life is worth living, and your belief will help create the fact.", "William James"], ["Optimism is the faith that leads to achievement.", "Helen Keller"], ["Character cannot be developed in ease and quiet.", "Helen Keller"], ["Nothing is impossible to a willing heart.", "John Heywood"], ["Well begun is half done.", "Aristotle"], ["Hope is a waking dream.", "Aristotle"], ["Little by little, one goes far.", "Spanish proverb"], ["The best time to plant a tree was twenty years ago. The second best time is now.", "Chinese proverb"], ["While I breathe, I hope.", "Latin proverb"], ["Through hardships to the stars.", "Latin saying"], ["A ship in harbour is safe, but that is not what ships are built for.", "John A. Shedd"], ["You gain strength, courage and confidence by every experience in which you really stop to look fear in the face.", "Eleanor Roosevelt"], ["I have learned over the years that when one's mind is made up, this diminishes fear.", "Rosa Parks"], ["The sun himself is weak when he first rises, and gathers strength and courage as the day gets on.", "Charles Dickens"], ["Arise, shine; for thy light is come.", "Isaiah 60:1"], ["O Lord, in the morning will I direct my prayer unto thee, and will look up.", "Psalm 5:3"], ["Cause me to hear thy lovingkindness in the morning; for in thee do I trust.", "Psalm 143:8"], ["God is our refuge and strength, a very present help in trouble.", "Psalm 46:1"], ["Faith is the substance of things hoped for, the evidence of things not seen.", "Hebrews 11:1"], ["Whatsoever thy hand findeth to do, do it with thy might.", "Ecclesiastes 9:10"], ["Behold, I make all things new.", "Revelation 21:5"], ["Fear thou not; for I am with thee.", "Isaiah 41:10"], ["The best way to cheer yourself up is to try to cheer somebody else up.", "Mark Twain"], ["Do what you can, with what you have, where you are.", "Theodore Roosevelt"], ["Afoot and light-hearted I take to the open road.", "Walt Whitman"], ["What would life be if we had no courage to attempt anything?", "Vincent van Gogh"], ["Knowing is not enough; we must apply. Willing is not enough; we must do.", "Johann Wolfgang von Goethe"], ["Nothing is worth more than this day.", "Johann Wolfgang von Goethe"], ["Trust thyself: every heart vibrates to that iron string.", "Ralph Waldo Emerson"], ["Energy and persistence conquer all things.", "Benjamin Franklin"], ["Dost thou love life? Then do not squander time, for that's the stuff life is made of.", "Benjamin Franklin"], ["Strength does not come from physical capacity. It comes from an indomitable will.", "Mahatma Gandhi"], ["Life is like riding a bicycle. To keep your balance you must keep moving.", "Albert Einstein"], ["The morning hour has gold in its mouth.", "Norwegian proverb"], ["Out on a trip, never grumpy.", "Norwegian saying"], ["May the road rise to meet you, may the wind be always at your back.", "Irish blessing"], ["You've got to do your own growing, no matter how tall your grandfather was.", "Irish proverb"], ["Be not afraid of growing slowly, be afraid only of standing still.", "Chinese proverb"], ["Seize the day, trusting as little as possible in tomorrow.", "Horace"], ["No man is free who is not master of himself.", "Epictetus"], ["First say to yourself what you would be; and then do what you have to do.", "Epictetus"], ["Be who God meant you to be and you will set the world on fire.", "Catherine of Siena"], ["Our greatest glory consists not in never falling, but in rising every time we fall.", "Oliver Goldsmith"], ["I dwell in Possibility.", "Emily Dickinson"], ["This above all: to thine own self be true.", "William Shakespeare"], ["Though she be but little, she is fierce.", "William Shakespeare"], ["What's past is prologue.", "William Shakespeare"], ["To strive, to seek, to find, and not to yield.", "Alfred, Lord Tennyson"], ["Laughter is the sun that drives winter from the human face.", "Victor Hugo"], ["How wonderful it is that nobody need wait a single moment before starting to improve the world.", "Anne Frank"], ["Nothing in life is to be feared, it is only to be understood.", "Marie Curie"], ["The most difficult thing is the decision to act, the rest is merely tenacity.", "Amelia Earhart"], ["I am no bird; and no net ensnares me.", "Charlotte Brontë"], ["Every man's life is a fairy tale written by God's fingers.", "Hans Christian Andersen"], ["Smile, breathe and go slowly.", "Thich Nhat Hanh"], ["Rise up, my love, my fair one, and come away. For, lo, the winter is past.", "Song of Solomon 2:10–11"], ["In the world ye shall have tribulation: but be of good cheer; I have overcome the world.", "John 16:33"], ["The steps of a good man are ordered by the Lord.", "Psalm 37:23"], ["Delight thyself also in the Lord; and he shall give thee the desires of thine heart.", "Psalm 37:4"], ["Ah, but a man's reach should exceed his grasp, or what's a heaven for?", "Robert Browning"], ["Our doubts are traitors, and make us lose the good we oft might win by fearing to attempt.", "William Shakespeare"], ["Fortune favours the brave.", "Terence"], ["The harder the conflict, the more glorious the triumph.", "Thomas Paine"], ["The heavens declare the glory of God; and the firmament sheweth his handywork.", "Psalm 19:1"], ["Nothing ventured, nothing gained.", "Proverb"], ["Ask, and it shall be given you; seek, and ye shall find.", "Matthew 7:7"], ["If I take the wings of the morning, and dwell in the uttermost parts of the sea; even there shall thy hand lead me.", "Psalm 139:9–10"], ["Awake, my soul, and with the sun thy daily stage of duty run.", "Thomas Ken"], ["New every morning is the love our wakening and uprising prove.", "John Keble"], ["I will sing of thy power; yea, I will sing aloud of thy mercy in the morning.", "Psalm 59:16"], ["Morning by morning new mercies I see.", "Thomas Chisholm"], ["Courage, dear heart.", "C. S. Lewis"], ["He conquers who endures.", "Persius"], ["A bird does not sing because it has an answer. It sings because it has a song.", "Chinese proverb"]], "afternoon": [["Difficulties strengthen the mind, as labour does the body.", "Seneca"], ["The best way out is always through.", "Robert Frost"], ["Adopt the pace of nature: her secret is patience.", "Ralph Waldo Emerson"], ["Courage is the price that life exacts for granting peace.", "Amelia Earhart"], ["A smooth sea never made a skilled sailor.", "Proverb"], ["Although the world is full of suffering, it is full also of the overcoming of it.", "Helen Keller"], ["Out of difficulties grow miracles.", "Jean de La Bruyère"], ["Life can only be understood backwards; but it must be lived forwards.", "Søren Kierkegaard"], ["Sometimes even to live is an act of courage.", "Seneca"], ["He who is brave is free.", "Seneca"], ["It is a rough road that leads to the heights of greatness.", "Seneca"], ["No man was ever wise by chance.", "Seneca"], ["As is a tale, so is life: not how long it is, but how good it is, is what matters.", "Seneca"], ["Wherever there is a human being, there is an opportunity for a kindness.", "Seneca"], ["Associate with people who are likely to improve you.", "Seneca"], ["Be like the promontory against which the waves continually break, but it stands firm.", "Marcus Aurelius"], ["Never let the future disturb you. You will meet it, if you have to, with the same weapons of reason which today arm you against the present.", "Marcus Aurelius"], ["Loss is nothing else but change, and change is Nature's delight.", "Marcus Aurelius"], ["Look within. Within is the fountain of good.", "Marcus Aurelius"], ["If it is not right, do not do it; if it is not true, do not say it.", "Marcus Aurelius"], ["The best revenge is not to be like your enemy.", "Marcus Aurelius"], ["It's not what happens to you, but how you react to it that matters.", "Epictetus"], ["Men are disturbed not by things, but by the views which they take of them.", "Epictetus"], ["Wealth consists not in having great possessions, but in having few wants.", "Epictetus"], ["Nothing in the world is softer than water, yet nothing is better at overcoming the hard and strong.", "Lao Tzu"], ["The softest things in the world overcome the hardest things in the world.", "Lao Tzu"], ["A tree that fills a man's embrace grows from a tiny seedling.", "Lao Tzu"], ["Do the difficult things while they are easy and do the great things while they are small.", "Lao Tzu"], ["Mastering others is strength. Mastering yourself is true power.", "Lao Tzu"], ["As a solid rock is not shaken by the wind, so the wise are not moved by praise or blame.", "The Dhammapada"], ["Drop by drop is the water pot filled.", "The Dhammapada"], ["You yourself must strive; the Buddhas only point the way.", "The Dhammapada"], ["Health is the greatest gift, contentment the greatest wealth.", "The Dhammapada"], ["Just keep going. No feeling is final.", "Rainer Maria Rilke"], ["You shall not be overcome.", "Julian of Norwich"], ["Patience obtains all things.", "Teresa of Ávila"], ["Have patience with all things, but first of all with yourself.", "Francis de Sales"], ["Nothing is so strong as gentleness, nothing so gentle as real strength.", "Francis de Sales"], ["Live in each season as it passes; breathe the air, drink the drink, taste the fruit.", "Henry David Thoreau"], ["We need the tonic of wildness.", "Henry David Thoreau"], ["Heaven is under our feet as well as over our heads.", "Henry David Thoreau"], ["Forever is composed of nows.", "Emily Dickinson"], ["A thing of beauty is a joy for ever.", "John Keats"], ["There is nothing either good or bad, but thinking makes it so.", "William Shakespeare"], ["Love all, trust a few, do wrong to none.", "William Shakespeare"], ["Though much is taken, much abides.", "Alfred, Lord Tennyson"], ["The two most powerful warriors are patience and time.", "Leo Tolstoy"], ["Autumn is a second spring when every leaf is a flower.", "Albert Camus"], ["Life is not easy for any of us. But what of that? We must have perseverance and above all confidence in ourselves.", "Marie Curie"], ["I attribute my success to this: I never gave or took any excuse.", "Florence Nightingale"], ["Just living is not enough. One must have sunshine, freedom, and a little flower.", "Hans Christian Andersen"], ["Never measure the height of a mountain until you have reached the top. Then you will see how low it was.", "Dag Hammarskjöld"], ["Never give in, never give in, never, never, never.", "Winston Churchill"], ["If you can't fly, then run. If you can't run, then walk. If you can't walk, then crawl, but whatever you do you have to keep moving forward.", "Martin Luther King Jr."], ["He who has a why to live can bear almost any how.", "Friedrich Nietzsche"], ["That which does not kill us makes us stronger.", "Friedrich Nietzsche"], ["Shared joy is double joy; shared sorrow is half a sorrow.", "Swedish proverb"], ["Even dust, when piled up, becomes a mountain.", "Japanese proverb"], ["The bamboo that bends is stronger than the oak that resists.", "Japanese proverb"], ["If you want to go fast, go alone. If you want to go far, go together.", "African proverb"], ["When there is no enemy within, the enemies outside cannot hurt you.", "African proverb"], ["Sunshine all the time makes a desert.", "Arab proverb"], ["Man plans, God laughs.", "Yiddish proverb"], ["Make haste slowly.", "Augustus"], ["Hard work conquers all.", "Virgil"], ["After rain comes sunshine.", "Proverb"], ["Rejoicing in hope; patient in tribulation.", "Romans 12:12"], ["We are troubled on every side, yet not distressed; we are perplexed, but not in despair.", "2 Corinthians 4:8"], ["My grace is sufficient for thee: for my strength is made perfect in weakness.", "2 Corinthians 12:9"], ["Let us not be weary in well doing.", "Galatians 6:9"], ["In quietness and in confidence shall be your strength.", "Isaiah 30:15"], ["When thou passest through the waters, I will be with thee.", "Isaiah 43:2"], ["Trust in the Lord with all thine heart; and lean not unto thine own understanding.", "Proverbs 3:5"], ["A merry heart doeth good like a medicine.", "Proverbs 17:22"], ["A soft answer turneth away wrath.", "Proverbs 15:1"], ["Consider the lilies of the field, how they grow; they toil not, neither do they spin.", "Matthew 6:28"], ["All things work together for good to them that love God.", "Romans 8:28"], ["He hath made every thing beautiful in his time.", "Ecclesiastes 3:11"], ["I will lift up mine eyes unto the hills, from whence cometh my help.", "Psalm 121:1"], ["Thy word is a lamp unto my feet, and a light unto my path.", "Psalm 119:105"], ["Hope is being able to see that there is light despite all of the darkness.", "Desmond Tutu"], ["Do your little bit of good where you are; it's those little bits of good put together that overwhelm the world.", "Desmond Tutu"], ["You may encounter many defeats, but you must not be defeated.", "Maya Angelou"], ["Alone we can do so little; together we can do so much.", "Helen Keller"], ["Lost time is never found again.", "Benjamin Franklin"], ["Well done is better than well said.", "Benjamin Franklin"], ["Keep your love of nature, for that is the true way to understand art more and more.", "Vincent van Gogh"], ["Happiness depends upon ourselves.", "Aristotle"], ["Nature never did betray the heart that loved her.", "William Wordsworth"], ["The purpose of life is to live it, to taste experience to the utmost.", "Eleanor Roosevelt"], ["Blessed is he who has found his work.", "Thomas Carlyle"], ["Sweet are the uses of adversity.", "William Shakespeare"], ["Slow and steady wins the race.", "Aesop"], ["Into each life some rain must fall.", "Henry Wadsworth Longfellow"], ["To live is the rarest thing in the world. Most people exist, that is all.", "Oscar Wilde"], ["Even after a bad harvest there must be sowing.", "Seneca"], ["Practise yourself, for heaven's sake, in little things; and thence proceed to greater.", "Epictetus"], ["Perhaps all the dragons in our lives are princesses who are only waiting to see us act, just once, with beauty and courage.", "Rainer Maria Rilke"], ["The butterfly counts not months but moments, and has time enough.", "Rabindranath Tagore"], ["If you shut your door to all errors, truth will be shut out.", "Rabindranath Tagore"], ["We ought not to be weary of doing little things for the love of God.", "Brother Lawrence"], ["A thousand words will not leave so deep an impression as one deed.", "Henrik Ibsen"], ["A small tussock can overturn a big load.", "Norwegian proverb"], ["Many small streams make a great river.", "Norwegian proverb"]], "evening": [["We suffer more often in imagination than in reality.", "Seneca"], ["Knowing others is wisdom; knowing yourself is enlightenment.", "Lao Tzu"], ["Be patient toward all that is unsolved in your heart.", "Rainer Maria Rilke"], ["To every thing there is a season, and a time to every purpose under the heaven.", "Ecclesiastes 3:1"], ["Let nothing disturb you, let nothing frighten you. All things are passing.", "Teresa of Ávila"], ["Hatred does not cease by hatred, but only by love; this is the eternal rule.", "The Dhammapada"], ["The cure for anything is salt water: sweat, tears or the sea.", "Karen Blixen"], ["The happiness of your life depends upon the quality of your thoughts.", "Marcus Aurelius"], ["The soul becomes dyed with the colour of its thoughts.", "Marcus Aurelius"], ["Very little is needed to make a happy life.", "Marcus Aurelius"], ["Accept the things to which fate binds you, and love the people with whom fate brings you together.", "Marcus Aurelius"], ["He is a wise man who does not grieve for the things which he has not, but rejoices for those which he has.", "Epictetus"], ["Nothing is so bitter that a calm mind cannot find comfort in it.", "Seneca"], ["Life, if well lived, is long enough.", "Seneca"], ["He who knows that enough is enough will always have enough.", "Lao Tzu"], ["Great acts are made up of small deeds.", "Lao Tzu"], ["Better than a thousand hollow words is one word that brings peace.", "The Dhammapada"], ["All that we are is the result of what we have thought.", "The Dhammapada"], ["Conquer anger with non-anger.", "The Dhammapada"], ["Nothing can bring you peace but yourself.", "Ralph Waldo Emerson"], ["Finish each day and be done with it. You have done what you could.", "Ralph Waldo Emerson"], ["I went to the woods because I wished to live deliberately.", "Henry David Thoreau"], ["In the evening of life, we will be judged on love alone.", "John of the Cross"], ["Be not angry that you cannot make others as you wish them to be, since you cannot make yourself as you wish to be.", "Thomas à Kempis"], ["For all that has been, thanks. For all that will be, yes.", "Dag Hammarskjöld"], ["How far that little candle throws his beams! So shines a good deed in a weary world.", "William Shakespeare"], ["Grow old along with me! The best is yet to be.", "Robert Browning"], ["'Tis better to have loved and lost than never to have loved at all.", "Alfred, Lord Tennyson"], ["Perhaps one day it will be a joy to remember even these things.", "Virgil"], ["Love conquers all.", "Virgil"], ["Think of all the beauty still left around you and be happy.", "Anne Frank"], ["There is no charm equal to tenderness of heart.", "Jane Austen"], ["What do we live for, if it is not to make life less difficult for each other?", "George Eliot"], ["All things are so very uncertain, and that's exactly what makes me feel reassured.", "Tove Jansson"], ["Away is good, but home is best.", "Norwegian proverb"], ["He who waits for something good does not wait in vain.", "Norwegian proverb"], ["One kind word can warm three winter months.", "Japanese proverb"], ["When you drink water, remember the spring.", "Chinese proverb"], ["Her children arise up, and call her blessed.", "Proverbs 31:28"], ["Many daughters have done virtuously, but thou excellest them all.", "Proverbs 31:29"], ["Peace I leave with you, my peace I give unto you. Let not your heart be troubled, neither let it be afraid.", "John 14:27"], ["Come unto me, all ye that labour and are heavy laden, and I will give you rest.", "Matthew 11:28"], ["Cast thy burden upon the Lord, and he shall sustain thee.", "Psalm 55:22"], ["Be still, and know that I am God.", "Psalm 46:10"], ["The peace of God, which passeth all understanding, shall keep your hearts and minds.", "Philippians 4:7"], ["He healeth the broken in heart, and bindeth up their wounds.", "Psalm 147:3"], ["The Lord is my shepherd; I shall not want.", "Psalm 23:1"], ["He maketh me to lie down in green pastures: he leadeth me beside the still waters. He restoreth my soul.", "Psalm 23:2–3"], ["Charity suffereth long, and is kind.", "1 Corinthians 13:4"], ["And now abideth faith, hope, charity, these three; but the greatest of these is charity.", "1 Corinthians 13:13"], ["Take therefore no thought for the morrow: for the morrow shall take thought for the things of itself.", "Matthew 6:34"], ["Let not the sun go down upon your wrath.", "Ephesians 4:26"], ["I have fought a good fight, I have finished my course, I have kept the faith.", "2 Timothy 4:7"], ["Many waters cannot quench love, neither can the floods drown it.", "Song of Solomon 8:7"], ["Thou wilt keep him in perfect peace, whose mind is stayed on thee.", "Isaiah 26:3"], ["The Lord shall preserve thy going out and thy coming in from this time forth.", "Psalm 121:8"], ["He shall cover thee with his feathers, and under his wings shalt thou trust.", "Psalm 91:4"], ["When you realize there is nothing lacking, the whole world belongs to you.", "Lao Tzu"], ["Wherever you are, be all there.", "Jim Elliot"], ["Gratitude is not only the greatest of virtues, but the parent of all others.", "Cicero"], ["If you have a garden and a library, you have everything you need.", "Cicero"], ["Gratitude is the memory of the heart.", "Jean-Baptiste Massieu"], ["Be it ever so humble, there's no place like home.", "John Howard Payne"], ["The ornament of a house is the friends who frequent it.", "Ralph Waldo Emerson"], ["The only way to have a friend is to be one.", "Ralph Waldo Emerson"], ["It is not length of life, but depth of life.", "Ralph Waldo Emerson"], ["Let us be grateful to the people who make us happy; they are the charming gardeners who make our souls blossom.", "Marcel Proust"], ["No act of kindness, no matter how small, is ever wasted.", "Aesop"], ["Be kind, for everyone you meet is fighting a hard battle.", "Ian Maclaren"], ["We know what we are, but know not what we may be.", "William Shakespeare"], ["The quality of mercy is not strained; it droppeth as the gentle rain from heaven.", "William Shakespeare"], ["One touch of nature makes the whole world kin.", "William Shakespeare"], ["Silence is the element in which great things fashion themselves together.", "Thomas Carlyle"], ["Age is opportunity no less than youth itself.", "Henry Wadsworth Longfellow"], ["The heart has its reasons which reason knows nothing of.", "Blaise Pascal"], ["All of humanity's problems stem from man's inability to sit quietly in a room alone.", "Blaise Pascal"], ["It is in giving that we receive.", "Prayer of Saint Francis"], ["God grant me the serenity to accept the things I cannot change, courage to change the things I can, and wisdom to know the difference.", "Reinhold Niebuhr"], ["The heart that loves is always young.", "Greek proverb"], ["The Lord is nigh unto them that are of a broken heart.", "Psalm 34:18"], ["O give thanks unto the Lord; for he is good: for his mercy endureth for ever.", "Psalm 136:1"], ["Bless the Lord, O my soul, and forget not all his benefits.", "Psalm 103:2"], ["Better is little with the fear of the Lord than great treasure and trouble therewith.", "Proverbs 15:16"], ["A friend loveth at all times.", "Proverbs 17:17"], ["Hope deferred maketh the heart sick: but when the desire cometh, it is a tree of life.", "Proverbs 13:12"], ["The fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith.", "Galatians 5:22"], ["Whatsoever things are lovely, whatsoever things are of good report; think on these things.", "Philippians 4:8"], ["I have learned, in whatsoever state I am, therewith to be content.", "Philippians 4:11"], ["Let all your things be done with charity.", "1 Corinthians 16:14"], ["Abide with me; fast falls the eventide.", "Henry Francis Lyte"], ["Nowhere can man find a quieter or more untroubled retreat than in his own soul.", "Marcus Aurelius"], ["Clouds come floating into my life, no longer to carry rain or usher storm, but to add colour to my sunset sky.", "Rabindranath Tagore"], ["Peace and love are always alive in us, but we are not always alive to peace and love.", "Julian of Norwich"], ["Prayer does not change God, but it changes him who prays.", "Søren Kierkegaard"], ["Just the right amount is best.", "Swedish proverb"], ["Happiness is a place between too little and too much.", "Finnish proverb"], ["A friend's eye is a good mirror.", "Irish proverb"], ["It is in the shelter of each other that the people live.", "Irish proverb"], ["What's for ye won't go by ye.", "Scottish proverb"], ["Tension is who you think you should be. Relaxation is who you are.", "Chinese proverb"], ["To love and be loved is to feel the sun from both sides.", "David Viscott"]], "night": [["Weeping may endure for a night, but joy cometh in the morning.", "Psalm 30:5"], ["All shall be well, and all shall be well, and all manner of thing shall be well.", "Julian of Norwich"], ["In the depth of winter, I finally learned that within me there lay an invincible summer.", "Albert Camus"], ["No winter lasts forever; no spring skips its turn.", "Hal Borland"], ["Hope is the thing with feathers that perches in the soul.", "Emily Dickinson"], ["I will both lay me down in peace, and sleep.", "Psalm 4:8"], ["This too shall pass.", "Persian saying"], ["When thou liest down, thou shalt not be afraid: yea, thou shalt lie down, and thy sleep shall be sweet.", "Proverbs 3:24"], ["He that keepeth thee will not slumber.", "Psalm 121:3"], ["He telleth the number of the stars; he calleth them all by their names.", "Psalm 147:4"], ["The light shineth in darkness; and the darkness comprehended it not.", "John 1:5"], ["The night is far spent, the day is at hand.", "Romans 13:12"], ["Watchman, what of the night? The morning cometh.", "Isaiah 21:11–12"], ["The Lord bless thee, and keep thee: the Lord make his face shine upon thee.", "Numbers 6:24–25"], ["Our heart is restless until it rests in you.", "Augustine of Hippo"], ["Have courage for the great sorrows of life and patience for the small ones. And when you have laboriously accomplished your daily task, go to sleep in peace. God is awake.", "Victor Hugo"], ["Faith is the bird that feels the light and sings when the dawn is still dark.", "Rabindranath Tagore"], ["However long the night, the dawn will break.", "African proverb"], ["A good laugh and a long sleep are the best cures in the doctor's book.", "Irish proverb"], ["Sleep that knits up the ravelled sleeve of care.", "William Shakespeare"], ["We are such stuff as dreams are made on, and our little life is rounded with a sleep.", "William Shakespeare"], ["Darkness cannot drive out darkness; only light can do that. Hate cannot drive out hate; only love can do that.", "Martin Luther King Jr."], ["Endure, and keep yourselves for days of happiness.", "Virgil"], ["Early to bed and early to rise makes a man healthy, wealthy, and wise.", "Benjamin Franklin"], ["Tomorrow is a new day; begin it well and serenely.", "Ralph Waldo Emerson"], ["Where there is darkness, light; where there is sadness, joy.", "Prayer of Saint Francis"], ["We are all in the gutter, but some of us are looking at the stars.", "Oscar Wilde"], ["Keep your eyes on the stars, and your feet on the ground.", "Theodore Roosevelt"], ["Night is the mother of counsel.", "Greek proverb"], ["It is always darkest just before the day dawneth.", "Thomas Fuller"], ["The day is done, and the darkness falls from the wings of Night.", "Henry Wadsworth Longfellow"], ["Then stars arise, and the night is holy.", "Henry Wadsworth Longfellow"], ["I have loved the stars too fondly to be fearful of the night.", "Sarah Williams"], ["Though my soul may set in darkness, it will rise in perfect light.", "Sarah Williams"], ["When it is darkest, men see the stars.", "Ralph Waldo Emerson"], ["Sleep is that golden chain that ties health and our bodies together.", "Thomas Dekker"], ["O sleep, O gentle sleep, nature's soft nurse.", "William Shakespeare"], ["Rest is not idleness.", "John Lubbock"], ["Tired nature's sweet restorer, balmy sleep!", "Edward Young"], ["The night has a thousand eyes, and the day but one.", "Francis William Bourdillon"], ["Now the day is over, night is drawing nigh.", "Sabine Baring-Gould"], ["Glory to thee, my God, this night, for all the blessings of the light.", "Thomas Ken"], ["The Lord is thy keeper.", "Psalm 121:5"], ["The sun shall not smite thee by day, nor the moon by night.", "Psalm 121:6"], ["I laid me down and slept; I awaked; for the Lord sustained me.", "Psalm 3:5"], ["For so he giveth his beloved sleep.", "Psalm 127:2"], ["Yea, the darkness hideth not from thee; but the night shineth as the day.", "Psalm 139:12"], ["My soul waiteth for the Lord more than they that watch for the morning.", "Psalm 130:6"], ["In the multitude of my thoughts within me thy comforts delight my soul.", "Psalm 94:19"], ["The eternal God is thy refuge, and underneath are the everlasting arms.", "Deuteronomy 33:27"], ["Casting all your care upon him; for he careth for you.", "1 Peter 5:7"], ["Let not your heart be troubled: ye believe in God, believe also in me.", "John 14:1"], ["I am the light of the world: he that followeth me shall not walk in darkness.", "John 8:12"], ["The people that walked in darkness have seen a great light.", "Isaiah 9:2"], ["Lo, I am with you alway, even unto the end of the world.", "Matthew 28:20"], ["The Lord is good, a strong hold in the day of trouble.", "Nahum 1:7"], ["Stillness and tranquillity set things in order in the universe.", "Lao Tzu"], ["Night's darkness is a bag that bursts with the gold of the dawn.", "Rabindranath Tagore"], ["Be still, my soul: the Lord is on thy side.", "Katharina von Schlegel"], ["Silent night, holy night, all is calm, all is bright.", "Joseph Mohr"], ["Lead, kindly Light, amid the encircling gloom, lead thou me on.", "John Henry Newman"], ["Sun of my soul, thou Saviour dear, it is not night if thou be near.", "John Keble"], ["The day thou gavest, Lord, is ended, the darkness falls at thy behest.", "John Ellerton"], ["Keep me, O keep me, King of kings, beneath thine own almighty wings.", "Thomas Ken"], ["There is a time for many words, and there is also a time for sleep.", "Homer"], ["Even sleepers are workers and collaborators in what goes on in the universe.", "Heraclitus"], ["Blessings on him who invented sleep, the mantle that covers all human thoughts.", "Miguel de Cervantes"], ["A ruffled mind makes a restless pillow.", "Charlotte Brontë"], ["I love the silent hour of night, for blissful dreams may then arise.", "Anne Brontë"], ["For my part I know nothing with any certainty, but the sight of the stars makes me dream.", "Vincent van Gogh"], ["I often think that the night is more alive and more richly coloured than the day.", "Vincent van Gogh"], ["Out of the night that covers me, black as the pit from pole to pole, I thank whatever gods may be for my unconquerable soul.", "William Ernest Henley"], ["Ring out the old, ring in the new.", "Alfred, Lord Tennyson"], ["Bright star, would I were stedfast as thou art.", "John Keats"], ["Silently, one by one, in the infinite meadows of heaven, blossomed the lovely stars, the forget-me-nots of the angels.", "Henry Wadsworth Longfellow"], ["The best bridge between despair and hope is a good night's sleep.", "E. Joseph Cossman"], ["Dreams are the touchstones of our characters.", "Henry David Thoreau"], ["God's in his heaven, all's right with the world.", "Robert Browning"], ["He giveth power to the faint; and to them that have no might he increaseth strength.", "Isaiah 40:29"], ["Fear not, little flock.", "Luke 12:32"], ["Rest in the Lord, and wait patiently for him.", "Psalm 37:7"], ["Return unto thy rest, O my soul; for the Lord hath dealt bountifully with thee.", "Psalm 116:7"], ["Thou shalt not be afraid for the terror by night.", "Psalm 91:5"], ["The Lord will command his lovingkindness in the daytime, and in the night his song shall be with me.", "Psalm 42:8"], ["When I remember thee upon my bed, and meditate on thee in the night watches.", "Psalm 63:6"], ["Commune with your own heart upon your bed, and be still.", "Psalm 4:4"], ["God my maker, who giveth songs in the night.", "Job 35:10"], ["Thou shalt be secure, because there is hope; yea, thou shalt take thy rest in safety.", "Job 11:18"], ["Look up at the stars and not down at your feet.", "Stephen Hawking"], ["We are made of star-stuff.", "Carl Sagan"], ["The world is round and the place which may seem like the end may also be only the beginning.", "Ivy Baker Priest"]]};
+const ICON={morning:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6.5" fill="#ffd27a"/><g stroke="#ffd27a" stroke-width="2.2" stroke-linecap="round"><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8"/></g></svg>',
+afternoon:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7.5" fill="#ffc861"/></svg>',
+evening:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 21a9 9 0 0 1 18 0z" fill="#ffb36b"/><path d="M4 24.5h24" stroke="#ffb36b" stroke-width="2.2" stroke-linecap="round"/></svg>',
+night:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M21 5.5A11 11 0 1 0 26.5 21 8.5 8.5 0 0 1 21 5.5z" fill="#ece6d6"/></svg>'};
+
+function shuf(a,seed){a=a.slice();let s=seed;const r=()=>{s+=0x6D2B79F5;let x=Math.imul(s^s>>>15,1|s);x^=x+Math.imul(x^x>>>7,61|x);return((x^x>>>14)>>>0)/4294967296};for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const ORD={};Object.keys(LINES).forEach((k,i)=>ORD[k]=shuf(LINES[k],1979+i*7));
+function renderHello(){const n=new Date(),h=n.getHours(),p=h>=5&&h<12?'morning':h>=12&&h<18?'afternoon':h>=18&&h<23?'evening':'night';
+  const nm=(S.name||'').trim();$('helloT').textContent=t('g_'+p)+(nm?', '+nm:'');$('helloI').innerHTML=ICON[p];
+  const day=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5),a=ORD[p],q=a[day%a.length];
+  $('quote').innerHTML=`<span>“${esc(q[0])}”</span><small>${esc(q[1])}</small>`;$('quote').dataset.say=q[0]+' '+q[1]}
+function renderSnow(){const on=snowSeason();$('snowCard').hidden=!on;if(!on)return;const v=S.snowLv|0,s=$('sSnow');if(+s.value!==v)s.value=v;$('snowNow').textContent=t('sn'+v);s.style.setProperty('--p',(v/3*100)+'%')}
+function renderToday(){renderHello();renderSnow();
+  const now=new Date(),m=now.getHours()*60+now.getMinutes();
+  const {p,H}=hours(now);
+  const tm=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),pt=profile(tm);
+  const yd=profile(new Date(now.getFullYear(),now.getMonth(),now.getDate()-1));
+  $('placeT').textContent=S.city;
+  let st,sub='';
+  if(p.rise===null&&p.max<-0.833){st=t(p.dawn===null?'noDaylight':'noSunrise');sub=p.dawn===null?t('polar'):t('twOnly',{a:hm(p.dawn),b:hm(p.dusk),c:hm(p.maxAt)})}
+  else if(p.set===null&&p.min>-0.833)st=t('lightAll');
+  else if(m<(p.dawn??p.rise)){st=t('stillDark');sub=t('startsLight',{a:hm(p.dawn??p.rise),b:hm(p.rise)})}
+  else if(p.rise!==null&&m<p.rise){st=t('gettingLight');sub=t('sunriseAt',{a:hm(p.rise)})}
+  else if(p.set!==null&&m<p.set){st=t('leftOf',{d:dur(p.set-m)});const go=p.set-S.travel;sub=m<go?t('headHome',{a:hm(go)}):t('headNow',{a:hm(p.set)})}
+  else if(p.dusk!==null&&m<p.dusk){st=t('gettingDark');sub=t('fullyDark',{a:hm(p.dusk)})}
+  else{st=t('darkNow');sub=pt.rise!==null?t('tomRise',{a:hm(pt.rise)}):t('noRiseTom')}
+  $('status').textContent=st;$('sub').textContent=sub;
+  // rain / snow after dark
+  let al='';
+  if(wx){const wd=wetDark(H,now.getHours());
+    if(wd)al=t(wd.snow?'snowDark':'rainDark',{a:hh(wd.h)});
+    else{const rd=H.find(x=>x.h>=now.getHours()&&x.w&&x.w.pr>=0.5);if(rd)al=t('rainDay',{a:hh(rd.h)})}}
+  $('alert').hidden=!al;$('alertT').textContent=al;
+  // now tiles
+  const eNow=p.E[m],wNow=wx?wx[hk(now,now.getHours())]||null:null;
+  const lux=luxAt(eNow,wNow),g=glareAt(eNow,wNow);
+  $('nLight').textContent=lInfo(lux);$('nLux').textContent=lux<1?t('under1'):t('aboutLux',{x:lux>=1000?Math.round(lux/100)*100:lux>=10?Math.round(lux):Math.round(lux)});$('nLightBar').style.width=lvl(lux)*10+'%';
+  $('nGlare').textContent=gName(g);$('nGlareTxt').textContent=t('ofTen',{g})+(wNow?'':(eNow>0?t('ifSunny'):''));const gb=$('nGlareBar');gb.style.width=g*10+'%';gb.style.background=gInfo(g)[2];
+  $('nSun').textContent=eNow>-0.833?eNow.toFixed(1)+'°':t('sunDown');$('nSunTxt').textContent=eNow>-0.833?t(eNow<15?'lowEyes':'aboveH'):t(eNow>-6?'twilight':'belowH');$('nSunBar').style.width=(eNow>0&&p.max>0?Math.min(100,eNow/p.max*100):0)+'%';
+  $('upd').textContent=t('upd',{a:hm(m)})+(wxAt?t('wxFrom',{a:hm(wxAt.getHours()*60+wxAt.getMinutes())}):wx===false?t('noWxShort'):'');
+  const rg=win(p),HW=cut(H,rg);$('hrs').innerHTML=bars(HW,now.getHours());$('hlab').innerHTML=labs(HW,now.getHours());
+  const dl=H.filter(x=>x.e>-0.833);
+  if(dl.length){
+    const rest=dl.filter(x=>x.h*60+59>m);
+    const pool=rest.length?rest:dl;let best=pool[0];
+    for(const x of pool){if(x.g<best.g||(x.g===best.g&&x.lux>best.lux))best=x}
+    const pk=dl.reduce((a,x)=>x.g>a.g?x:a,dl[0]),hi=dl.filter(x=>x.g>=6);
+    $('best').innerHTML=(best.g>=6?`<b>${esc(t('highAllDay',{s:wx?'':t('ifSunny')}))}</b>`:`<b>${esc(t('bestTime',{t:rest.length?'':t('todaySfx')}))}</b> ${esc(t('bestAt',{h:String(best.h).padStart(2,'0'),l:lInfo(best.lux).toLowerCase(),g:gName(best.g).toLowerCase()}))}`)+(pk.g>=6&&best.g<6?`<br><b>${esc(t('highGlareLbl'))}</b> ${hh(hi[0].h)}–${hh(hi.at(-1).h+1)}${wx?'':esc(t('ifSunny'))}. ${esc(t('capTip'))}`:'');
+  }else $('best').innerHTML=t('noDayBest');
+  $('tNote').textContent=wx?t('noteLive'):t('noteNoWx',{s:snowLv()>0?t('withSnow'):''});
+  const diff=p.dayM-yd.dayM;
+  const F=[[t('fSunrise'),p.rise!==null?hm(p.rise):'—',''],[t('fSunset'),p.set!==null?hm(p.set):'—',''],[t('fDark'),p.dusk!==null?hm(p.dusk):'—',t('fDarkSub')],[t('fDay'),dur(p.dayM),t('vsY',{d:(diff>=0?'+':'−')+Math.abs(diff)})]];
+  $('facts').innerHTML=F.map(f=>`<div class="fact"><small>${esc(f[0])}</small><b>${esc(f[1])}</b><small>${esc(f[2])}</small></div>`).join('');
+  let out='';
+  for(let i=1;i<=7;i++){
+    const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),{p:q,H:Q}=hours(d);
+    const dlh=Q.filter(x=>x.e>-0.833),pk=dlh.length?Math.max(...dlh.map(x=>x.g)):0,pi=gInfo(pk);
+    const ws=Q.map(x=>x.w).filter(Boolean),dws=dlh.map(x=>x.w).filter(Boolean);
+    const cl=dws.length?Math.round(dws.reduce((a,w)=>a+w.cloud,0)/dws.length):null;
+    const tmp=ws.map(w=>w.temp).filter(v=>v!=null);
+    const snow=ws.some(w=>w.snow>0.01);
+    const hi=dlh.filter(x=>x.g>=6);
+    const sg=hi.length?`${hh(hi[0].h)}–${hh(hi.at(-1).h+1)}`:'';
+    const main=!dlh.length?t('wNoDay'):wx?(hi.length?t('wSun',{a:sg}):pk>=3?t('wSome'):t('wSoft')):(hi.length?t('wIfSun',{a:sg}):t('wLittle'));
+    const wd=wx?wetDark(Q,0):null;
+    const wtxt=wx&&cl!=null?[t(cl>=80?'cloudy':cl>=40?'partly':'sunny'),tmp.length?`${Math.round(Math.max(...tmp))}°C`:'',snow?t('snowGround'):'',wd?t(wd.snow?'snowDarkShort':'rainDarkShort'):''].filter(Boolean).join(', '):'';
+    const op=open.has(i);
+    out+=`<div class="dy" role="button" tabindex="0" data-i="${i}" aria-expanded="${op}"><div class="hd"><b>${esc(dfmt(d,{weekday:'long',day:'numeric',month:'short'}))}</b>${dlh.length?`<span class="badge" style="background:${pi[2]};color:${pi[3]}">${esc(t('glareBadge',{g:t(pi[1]).toLowerCase()}))}</span>`:''}</div>
+    <p class="main">${esc(main)}</p>
+    <p>${esc(q.rise!==null?t('dayLight',{a:hm(q.rise),b:hm(q.set)}):t('noRise'))}${q.dusk!==null?esc(t('darkFrom',{a:hm(q.dusk)})):''}</p>${wtxt?`<p>${esc(wtxt)}</p>`:''}${op?`<div class="mini"><div class="hrs">${bars(cut(Q,win(q)),-1)}</div><div class="hlab">${labs(cut(Q,win(q)),-1)}</div></div>`:''}<p class="tap">${esc(t(op?'tapHide':'tapShow'))}</p></div>`;
+  }
+  $('week').innerHTML=out;
+  $('wNote').innerHTML=wx?esc(t('wNoteWx')).replace('MET Norway','<a href="https://api.met.no/">MET Norway</a>').replace('CC BY 4.0','<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'):esc(t('wNoteNo'));
+}
+
+// read aloud
+const synth=window.speechSynthesis;let speaking=false;
+const FEM=/zoe|nicky|siri_female|voice[- ]?[24]\b|nora|pernille|iselin|hulda|ingrid|samantha|serena|kate|martha|stephanie|fiona|moira|tessa|karen|libby|sonia|maisie|hazel|susan|zira|aria|jenny|emma|ava|allison|female|kvinne|woman/i;
+const MALE=/finn|\bjon\b|henrik|daniel|arthur|oliver|ryan|thomas|george|\bmale|fred|alex|aaron|rishi|guy|\bman\b|mann/i;
+const NICE=/natural|neural|premium|enhanced|online|forbedret/i;
+const voicesFor=()=>{try{return synth.getVoices().filter(v=>S.lang==='no'?/^(nb|no|nn)/i.test(v.lang):/^en/i.test(v.lang))}catch(e){return[]}};
+function bestVoice(){
+  const vs=voicesFor();if(S.voice){const v=vs.find(x=>x.voiceURI===S.voice);if(v)return v}
+  const id=v=>(v.name+' '+v.voiceURI),sc=v=>(FEM.test(id(v))?60:0)-(MALE.test(v.name)&&!FEM.test(id(v))?90:0)+(/premium/i.test(id(v))?90:/enhanced|forbedret|neural|natural/i.test(id(v))?70:/siri/i.test(id(v))?60:/online/i.test(id(v))?30:0)-(/compact|eloquence|espeak|robot|novelty|bad news|bells|bubbles|cellos|jester|organ|trinoids|whisper|zarvox|albert|bahh|boing/i.test(id(v))?120:0)+(S.lang!=='no'&&/en-GB/i.test(v.lang)?8:0);
+  return vs.slice().sort((a,b)=>sc(b)-sc(a))[0]||null;
+}
+function speakTextRaw(){
+  return [$('status').textContent+'.',$('sub').textContent].filter(Boolean).join(' ').replace(/\s+/g,' ');
+}
+function say(txt,done){
+  const u=new SpeechSynthesisUtterance(txt);u.lang=loc();u.rate=0.95;u.pitch=1;
+  const v=bestVoice();if(v){u.voice=v;u.lang=v.lang}
+  u.onend=u.onerror=()=>{speaking=false;setSpeak();done&&done()};
+  speaking=true;setSpeak();synth.cancel();synth.speak(u);
+}
+const vname=v=>v.name.replace(/^Microsoft\s+/i,'').trim();
+const vid=v=>v?(v.name+' '+v.voiceURI):'';
+const niceVoice=()=>{const v=bestVoice();return !!v&&/premium|enhanced|forbedret|neural|natural|online|siri/i.test(vid(v))};
+let ttsPlat=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':/Android/i.test(navigator.userAgent)?'ios':'pc';
+function renderTts(){
+  const v=bestVoice(),ok=niceVoice();
+  $('ttsStat').className='ttsStat warn sr';$('ttsStat').hidden=ok;
+  $('ttsStat').textContent=ok?t('ttsOk',{v:vname(v)}):t('ttsWarn');
+  const g=$('ttsGuide');if(g.dataset.st!==String(ok)){g.open=!ok;g.dataset.st=String(ok)}$('ttsSum').textContent=t(g.open?'ttsHideGuide':'ttsShowGuide');
+  document.querySelectorAll('#ttsTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===ttsPlat));
+  const steps=STEPS[S.lang==='no'?'no':'en'][ttsPlat];
+  $('ttsSteps').innerHTML=steps.map(s=>`<li>${s}</li>`).join('');
+  const L=LINKS[ttsPlat];$('ttsLink').innerHTML=L?`<a href="${L[S.lang==='no'?1:0]}" target="_blank" rel="noopener">${esc(t('ttsMore'))}</a>`:'';
+}
+function setSpeak(){$('speakT').textContent=t(speaking?'stop':'readAloud')}
+function fillVoices(){
+  if(!synth)return;const vs=voicesFor(),sel=$('sVoice');
+  $('ttsCard').hidden=false;renderTts();
+  sel.innerHTML=`<option value="">${esc(t('voiceAuto'))}</option>`+vs.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(v=>`<option value="${esc(v.voiceURI)}" ${v.voiceURI===S.voice?'selected':''}>${esc(vname(v)+(/premium/i.test(v.voiceURI)?' (Premium)':/enhanced/i.test(v.voiceURI)&&!/enhanced/i.test(v.name)?' (Enhanced)':''))}</option>`).join('');
+  if(!vs.length)sel.innerHTML=`<option value="">${esc(t('voiceNone'))}</option>`;
+}
+if(synth&&'SpeechSynthesisUtterance' in window){$('speak').hidden=false;
+  try{synth.onvoiceschanged=()=>{fillVoices()}}catch(e){}
+  $('speak').addEventListener('click',()=>{try{if(speaking){synth.cancel();speaking=false;setSpeak();return}
+    if(!niceVoice()&&!S.ttsAsked){$('ttsDlg').hidden=false;$('ttsDlg').querySelector('.dlg').focus();return}
+    say(speakTextRaw())}catch(e){speaking=false;setSpeak()}});
+  $('ttsGo').addEventListener('click',()=>{S.ttsAsked=true;store.set('bsd.settings',S);$('ttsDlg').hidden=true;document.querySelector('nav button[data-tab=setup]').click();setTimeout(()=>$('ttsCard').scrollIntoView({block:'start'}),50)});
+  $('ttsBasic').addEventListener('click',()=>{S.ttsAsked=true;store.set('bsd.settings',S);$('ttsDlg').hidden=true;try{say(speakTextRaw())}catch(e){}});
+  $('ttsDlg').addEventListener('click',e=>{if(e.target.id==='ttsDlg')$('ttsDlg').hidden=true});
+  $('ttsGuide').addEventListener('toggle',()=>{$('ttsSum').textContent=t($('ttsGuide').open?'ttsHideGuide':'ttsShowGuide')});
+  $('ttsTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ttsPlat=b.dataset.p;renderTts()}});
+  $('sVoice').addEventListener('change',e=>{S.voice=e.target.value;store.set('bsd.settings',S);renderTts()});
+  $('vTry').addEventListener('click',()=>{try{say(t('voiceSample'))}catch(e){}});
+}
+
+// diary
+let cur={};
+function buildSyms(){
+  $('syms').innerHTML=SYMS.map(k=>`<div class="sym"><h3>${esc(t('s_'+k))}</h3><div class="opts" data-k="${k}">${[0,1,2,3,4].map(i=>`<button type="button" data-v="${i}" aria-pressed="false" aria-label="${esc(t('lv'+i))}"><b>${i}</b><small>${esc(t('lvn'+i))}</small></button>`).join('')}</div></div>`).join('');
+  paintSyms();
+}
+$('syms').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.parentNode.dataset.k,v=+b.dataset.v;cur[k]=cur[k]===v?undefined:v;paintSyms();$('saved').textContent=t('notSaved')});
+function paintSyms(){document.querySelectorAll('.opts').forEach(o=>o.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',cur[o.dataset.k]===+b.dataset.v)))}
+function loadEntry(){
+  const e=D[$('dDate').value]||{};cur={};SYMS.forEach(k=>{if(e[k]!=null)cur[k]=e[k]});
+  $('dMed').checked=!!e.med;$('dNote').value=e.note||'';paintSyms();
+  $('dSave').textContent=t($('dDate').value===key(new Date())?'saveToday':'saveDay');
+  $('saved').textContent=D[$('dDate').value]?t('savedEarlier'):'';
+}
+function saveEntry(){
+  const k=$('dDate').value;if(!k)return;const p=profile(fromKey(k));
+  const e={...D[k],...Object.fromEntries(SYMS.map(s=>[s,cur[s]??null])),med:$('dMed').checked,note:$('dNote').value.trim(),daylight:p.dayM,saved:new Date().toISOString()};
+  D[k]=e;const ok=store.set('bsd.diary.v1',D);
+  $('saved').textContent=t(ok?'savedOk':'saveFail');
+  renderHist();renderReport();
+}
+function renderHist(){
+  const ks=Object.keys(D).sort().reverse().slice(0,14);
+  $('hist').innerHTML=ks.length?ks.map(k=>{const e=D[k];const d=fromKey(k);
+    return `<div class="h"><b>${esc(dfmt(d,{weekday:'long',day:'numeric',month:'long'}))}</b><div class="pills">${SYMS.filter(s=>e[s]!=null).map(s=>`<span class="${e[s]>=3?'w':''}">${esc(t('s_'+s))}: ${e[s]}</span>`).join('')}${e.med?`<span>${esc(t('medOk'))}</span>`:''}</div>${e.note?`<p style="margin:6px 0 0">${esc(e.note)}</p>`:''}</div>`}).join(''):`<p class="mut">${esc(t('noEntries'))}</p>`;
+}
+
+// questions
+function saveQ(){store.set('bsd.questions.v1',Qs)}
+function renderQ(){
+  $('qList').innerHTML=Qs.length?Qs.map(q=>`<div class="qi ${q.done?'done':''}" data-id="${esc(q.id)}"><label title="${esc(t('asked'))}"><input type="checkbox" ${q.done?'checked':''} aria-label="${esc(t('asked'))}"></label><span class="qt">${esc(q.text)}</span><button class="ghost qx" type="button">${esc(t('remove'))}</button></div>`).join(''):`<p class="mut" style="margin:0">${esc(t('noQ'))}</p>`;
+}
+$('qForm').addEventListener('submit',e=>{e.preventDefault();const v=$('qIn').value.trim();if(!v)return;Qs.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),text:v.slice(0,300),done:false,added:new Date().toISOString()});saveQ();$('qIn').value='';renderQ();renderReport()});
+$('qList').addEventListener('change',e=>{const r=e.target.closest('.qi');if(!r)return;const q=Qs.find(x=>x.id===r.dataset.id);if(q){q.done=e.target.checked;saveQ();renderQ();renderReport()}});
+$('qList').addEventListener('click',e=>{if(!e.target.closest('.qx'))return;const r=e.target.closest('.qi');Qs=Qs.filter(x=>x.id!==r.dataset.id);saveQ();renderQ();renderReport()});
+
+// report
+function stats(from,to){const r={};SYMS.forEach(s=>{const v=[];for(let d=new Date(from);d<=to;d.setDate(d.getDate()+1)){const e=D[key(d)];if(e&&e[s]!=null)v.push(e[s])}r[s]=v.length?v.reduce((a,b)=>a+b,0)/v.length:null});return r}
+function renderReport(){
+  const td=new Date(),days=[];for(let i=29;i>=0;i--)days.push(new Date(td.getFullYear(),td.getMonth(),td.getDate()-i));
+  const df=d=>d.toLocaleDateString(loc());
+  $('strips').innerHTML=SYMS.map(s=>{const v=days.map(d=>D[key(d)]?.[s]);const n=v.filter(x=>x!=null);
+    return `<div class="strip"><h3><span>${esc(t('s_'+s))}</span><span class="mut">${esc(n.length?t('avg',{a:(n.reduce((a,b)=>a+b,0)/n.length).toFixed(1)}):t('noData'))}</span></h3><div class="cols">${v.map(x=>x==null?'<i class="e"></i>':`<i style="height:${Math.max(4,x/4*100)}%"></i>`).join('')}</div></div>`}).join('');
+  const a=stats(days[0],td),b=stats(new Date(td.getFullYear(),td.getMonth(),td.getDate()-59),new Date(td.getFullYear(),td.getMonth(),td.getDate()-30));
+  const ent=days.filter(d=>D[key(d)]);
+  const med=ent.filter(d=>D[key(d)].med).length;
+  let out=t('r_title',{a:df(days[0]),b:df(td)})+'\n'+t('r_scale')+'\n'+t('r_days',{n:ent.length})+'\n';
+  if(ent.length)out+=t('r_med',{a:med,b:ent.length})+'\n';
+  out+='\n'+t('r_avg')+'\n';
+  SYMS.forEach(s=>{out+=`- ${t('s_'+s)}: ${a[s]==null?t('noData'):a[s].toFixed(1)}${a[s]!=null&&b[s]!=null?` (${a[s]-b[s]>=0?'+':''}${(a[s]-b[s]).toFixed(1)} ${t('r_vs')} ${b[s].toFixed(1)})`:''}\n`});
+  const bad=ent.filter(d=>SYMS.some(s=>(D[key(d)][s]??0)>=3));
+  if(bad.length){out+='\n'+t('r_bad')+'\n';bad.forEach(d=>{const e=D[key(d)];out+=`- ${df(d)}: ${SYMS.filter(s=>(e[s]??0)>=3).map(s=>t('s_'+s)+' '+e[s]).join(', ')}${e.note?' – '+e.note:''}\n`})}
+  const notes=ent.filter(d=>D[key(d)].note&&!bad.includes(d));
+  if(notes.length){out+='\n'+t('r_notes')+'\n';notes.forEach(d=>out+=`- ${df(d)}: ${D[key(d)].note}\n`)}
+  const oq=Qs.filter(q=>!q.done);
+  if(oq.length){out+='\n'+t('r_q')+'\n';oq.forEach(q=>out+=`- ${q.text}\n`)}
+  $('rep').textContent=out;
+}
+async function copy(txt,el){try{await navigator.clipboard.writeText(txt);el.textContent=t('copied')}catch(e){el.textContent=t('copyFail')}}
+
+// language
+function applyLang(){
+  document.documentElement.lang=S.lang==='no'?'nb':'en';
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+  document.title=t('appTitle');
+  $('dNote').placeholder=t('notePh');$('cName').placeholder=t('callNamePh');$('cNum').placeholder=t('callNumPh');$('qIn').placeholder=t('qPh');$('locQ').placeholder=t('searchPh');$('bText').placeholder=t('bPh');$('dDate').setAttribute('aria-label',t('diaryDate'));
+  $('helpBody').innerHTML=HELP[S.lang==='no'?'no':'en'];
+  document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.lang));
+  setSpeak();fillVoices();buildSyms();loadEntry();renderHist();renderQ();renderReport();renderSettings();renderToday();
+}
+
+// settings
+function renderCall(){const n=(S.callName||'').trim(),num=(S.callNum||'').replace(/[^\d+]/g,'');const b=$('callBtn');b.hidden=!(n&&num.length>=3);if(!b.hidden){b.href='tel:'+num;$('callT').textContent=t('callBtn',{n});b.title=num}}
+function renderSettings(){renderCall();$('cName').value=S.callName||'';$('cNum').value=S.callNum||'';
+  $('locCur').textContent=S.city;$('sTravel').value=S.travel;$('sName').value=S.name||'';
+  $('sizes').innerHTML=[[1,'A'],[1.2,'A+'],[1.45,'A++']].map(([v,l])=>`<button data-s="${v}" aria-pressed="${S.size==v}">${l}</button>`).join('');
+  document.documentElement.style.setProperty('--fs',S.size);document.documentElement.dataset.bg=S.bg||'dark';document.querySelectorAll('#bgs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===(S.bg||'dark')));
+}
+function saveS(reloadWx){store.set('bsd.settings',S);renderSettings();if(reloadWx){wx=null;wxAt=null;open.clear();loadWx()}else renderToday()}
+$('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.lang=b.dataset.l;S.voice='';store.set('bsd.settings',S);if(synth)try{synth.cancel()}catch(x){}speaking=false;applyLang()});
+$('sName').addEventListener('input',e=>{S.name=e.target.value.slice(0,40);store.set('bsd.settings',S);renderHello()});
+$('cName').addEventListener('input',e=>{S.callName=e.target.value.slice(0,30);store.set('bsd.settings',S);renderCall()});
+$('cNum').addEventListener('input',e=>{S.callNum=e.target.value.slice(0,20);store.set('bsd.settings',S);renderCall()});
+$('sTravel').addEventListener('change',e=>{S.travel=Math.max(0,Math.min(240,+e.target.value||0));saveS()});
+$('sSnow').addEventListener('input',e=>{S.snowLv=+e.target.value;store.set('bsd.settings',S);renderToday()});
+$('bgs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.bg=b.dataset.b;saveS()}});
+$('sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.size=+b.dataset.s;saveS()}});
+// places
+let pendingHere=null;
+const sameP=(p,lat,lon)=>Math.abs(p.lat-lat)<0.005&&Math.abs(p.lon-lon)<0.005;
+function goPlace(p){S.city=p.name;S.lat=+p.lat;S.lon=+p.lon;saveS(true);renderPlaces()}
+function addPlace(name,lat,lon){let p=S.places.find(x=>sameP(x,lat,lon));if(!p){p={name:name.slice(0,40),lat:+(+lat).toFixed(4),lon:+(+lon).toFixed(4)};S.places.push(p);if(S.places.length>10)S.places.splice(1,1)}goPlace(p)}
+function renderPlaces(){
+  $('placeList').innerHTML=S.places.map((p,i)=>`<div class="pl"><button class="go" type="button" data-i="${i}" aria-current="${sameP(p,S.lat,S.lon)}"><span>${esc(p.name)}</span><span class="tag">${esc([p.home?t('home'):'',sameP(p,S.lat,S.lon)?t('nowHere'):''].filter(Boolean).join(' · '))}</span></button>${p.home?'':`<button class="ghost qx" type="button" data-del="${i}">${esc(t('remove'))}</button>`}</div>`).join('');
+}
+function openLoc(){renderPlaces();$('locRes').innerHTML='';$('locMsg').textContent='';$('nameForm').hidden=true;$('locDlg').hidden=false;document.body.style.overflow='hidden';$('locDlg').querySelector('.dlg').focus()}
+function closeLoc(){$('locDlg').hidden=true;document.body.style.overflow=''}
+$('place').addEventListener('click',openLoc);$('sLoc').addEventListener('click',openLoc);$('locX').addEventListener('click',closeLoc);
+$('locDlg').addEventListener('click',e=>{if(e.target.id==='locDlg')closeLoc()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('locDlg').hidden)closeLoc()});
+$('placeList').addEventListener('click',e=>{const g=e.target.closest('.go'),d=e.target.closest('[data-del]');
+  if(g){goPlace(S.places[+g.dataset.i]);closeLoc()}
+  else if(d){const i=+d.dataset.del,p=S.places[i];S.places.splice(i,1);if(sameP(p,S.lat,S.lon))goPlace(S.places[0]);else{store.set('bsd.settings',S);renderPlaces()}}});
+$('locGeo').addEventListener('click',()=>{
+  if(!navigator.geolocation){$('locMsg').textContent=t('geoNA');return}
+  $('locMsg').textContent=t('geoFind');
+  try{navigator.geolocation.getCurrentPosition(p=>{pendingHere={lat:p.coords.latitude,lon:p.coords.longitude};$('locMsg').textContent=t('geoOk');$('nameForm').hidden=false;$('nameIn').value=t('cabin');$('nameIn').focus();$('nameIn').select()},()=>{$('locMsg').textContent=t('geoNo')},{timeout:15000,maximumAge:600000})}catch(e){$('locMsg').textContent=t('geoNo')}
+});
+$('nameForm').addEventListener('submit',e=>{e.preventDefault();if(!pendingHere)return;addPlace($('nameIn').value.trim()||t('cabin'),pendingHere.lat,pendingHere.lon);pendingHere=null;closeLoc()});
+let lastRes=[];
+$('locForm').addEventListener('submit',async e=>{e.preventDefault();const q=$('locQ').value.trim();if(q.length<2)return;$('locRes').innerHTML=`<p class="mut" style="margin:0">${esc(t('searching'))}</p>`;
+  try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);
+    const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=${S.lang==='no'?'nb':'en'}&format=json`,{signal:ctl.signal});
+    if(!r.ok)throw 0;const j=await r.json();lastRes=(j.results||[]).filter(x=>isFinite(x.latitude)&&isFinite(x.longitude));
+    $('locRes').innerHTML=lastRes.length?lastRes.map((x,i)=>`<div class="pl"><button class="go" type="button" data-r="${i}"><span>${esc(x.name)}</span><span class="tag">${esc([x.admin1,x.country].filter(Boolean).join(', '))}</span></button></div>`).join(''):`<p class="mut" style="margin:0">${esc(t('noHits'))}</p>`;
+  }catch(err){$('locRes').innerHTML=`<p class="mut" style="margin:0">${esc(t('searchFail'))}</p>`}});
+$('locRes').addEventListener('click',e=>{const g=e.target.closest('[data-r]');if(!g)return;const x=lastRes[+g.dataset.r];addPlace(x.name,x.latitude,x.longitude);closeLoc()});
+$('bCopy').addEventListener('click',()=>copy(JSON.stringify({v:2,diary:D,questions:Qs,settings:S}),$('bMsg')));
+$('bLoad').addEventListener('click',()=>{const x=$('bText');if(x.hidden){x.hidden=false;x.focus();$('bMsg').textContent=t('bPaste');return}
+  try{const j=JSON.parse(x.value);if(!j.diary)throw 0;D={...D,...j.diary};store.set('bsd.diary.v1',D);
+    if(Array.isArray(j.questions)){const ids=new Set(Qs.map(q=>q.id));j.questions.forEach(q=>{if(q&&q.id&&typeof q.text==='string'&&!ids.has(q.id))Qs.push({id:String(q.id),text:q.text.slice(0,300),done:!!q.done})});saveQ()}
+    $('bMsg').textContent=t('restored',{n:Object.keys(j.diary).length});x.value='';x.hidden=true;renderHist();renderQ();renderReport();loadEntry()}catch(e){$('bMsg').textContent=t('notBackup')}});
+let clr=0;$('bClear').addEventListener('click',()=>{
+  if(!clr){clr=1;$('bClear').textContent=t('clearYes');$('cMsg').textContent=t('clearWarn');setTimeout(()=>{if(clr){clr=0;$('bClear').textContent=t('clear');$('cMsg').textContent=''}},8000);return}
+  clr=0;D={};store.set('bsd.diary.v1',D);try{localStorage.removeItem('bsd.diary.v1')}catch(e){}
+  $('bClear').textContent=t('clear');$('cMsg').textContent=t('cleared');renderHist();renderReport();loadEntry()});
+
+// tabs, help, misc
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('main').forEach(m=>m.hidden=m.id!==b.dataset.tab);
+  if(b.dataset.tab==='today')renderToday();if(b.dataset.tab==='report')renderReport();window.scrollTo(0,0)});
+const tog=e=>{const c=e.target.closest('.dy');if(!c)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();const i=+c.dataset.i;open.has(i)?open.delete(i):open.add(i);renderToday();const n=document.querySelector(`.dy[data-i="${i}"]`);n&&n.focus({preventScroll:true})};
+$('week').addEventListener('click',tog);$('week').addEventListener('keydown',tog);
+const hOpen=()=>{$('help').hidden=false;document.body.style.overflow='hidden';$('help').querySelector('.dlg').focus()};
+const hClose=()=>{$('help').hidden=true;document.body.style.overflow='';$('helpBtn').focus()};
+$('helpBtn').addEventListener('click',hOpen);$('helpX').addEventListener('click',hClose);$('helpX2').addEventListener('click',hClose);
+$('help').addEventListener('click',e=>{if(e.target.id==='help')hClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('help').hidden)hClose()});
+$('dDate').value=key(new Date());$('dDate').max=key(new Date());
+$('dDate').addEventListener('change',loadEntry);
+$('dSave').addEventListener('click',saveEntry);
+$('dNote').addEventListener('input',()=>{$('saved').textContent=t('notSaved')});
+$('dMed').addEventListener('change',()=>{$('saved').textContent=t('notSaved')});
+$('rCopy').addEventListener('click',()=>copy($('rep').textContent,$('rMsg')));
+$('rPrint').addEventListener('click',()=>{try{window.print()}catch(e){}$('rMsg').textContent=t('printFail')});
+
+applyLang();loadWx();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {})); }
+setInterval(renderToday,60000);setInterval(loadWx,30*60000);
+}
+</script>
+</body>
+</html>
